@@ -11,9 +11,11 @@ tags:
 draft: false
 ---
 
+> 관련 프로젝트: [arilog.dev](/projects/arilog-dev)
+
 ## 왜 admin을 직접 만들었나
 
-이 블로그는 **DB가 없다.** 글은 전부 `content/` 아래 mdx 파일이고(로더가 `projects/`를 뺀 하위 폴더를 재귀로 읽는다. admin이 글을 커밋하는 곳은 `content/posts/`다), 그 파일이 곧 콘텐츠 소스다. 구조는 단순해서 좋지만 대가가 하나 있었다 — **글을 발행하려면 로컬에서 git 커밋을 해야 한다.** 노트북 앞이 아니면 오탈자 하나 못 고친다.
+이 블로그의 **글 저장소는 데이터베이스가 아니다.** 글은 전부 `content/` 아래 mdx 파일이고(로더가 `projects/`를 뺀 하위 폴더를 재귀로 읽는다. admin이 글을 커밋하는 곳은 `content/posts/`다), 그 파일이 곧 콘텐츠 소스다. 구조는 단순해서 좋지만 대가가 하나 있었다 — **글을 발행하려면 로컬에서 git 커밋을 해야 한다.** 노트북 앞이 아니면 오탈자 하나 못 고친다.
 
 "파일 없이, 브라우저에서 어디서나 글쓰기." 이 한 줄 요구를 풀려고 admin을 붙였다. DB를 새로 얹는 대신, **admin이 GitHub API로 레포에 직접 커밋**하게 했다. 발행 버튼을 누르면 Octokit(`@octokit/rest`)이 fine-grained PAT(`contents:write`, 그리고 강제로 붙는 `metadata:read`만)으로 `main` 브랜치의 mdx 파일을 커밋한다. 스토리지 추가 0개, 여전히 mdx가 소스다.
 
@@ -86,11 +88,11 @@ export async function createPost(input: PostFormInput) {
 
 첫째, **허용 계정은 GitHub 단일 화이트리스트.** `signIn` 콜백에서 `profile.login`을 `ADMIN_GITHUB_USERNAME`과 비교해, 내 계정이 아니면 아예 로그인 자체가 성립하지 않는다. GitHub OAuth로 "누구나 로그인은 되지만, 통과는 나만".
 
-둘째, **토큰 권한은 `contents:write` 하나만 골랐다.** 커밋용 PAT를 fine-grained로 발급하고 필요한 레포의 contents 쓰기 외 권한은 주지 않았다(fine-grained PAT에 강제로 포함되는 `metadata:read`는 예외). 토큰이 유출돼도 할 수 있는 건 그 레포에 파일 커밋뿐 — issue, settings, 다른 레포는 손댈 수 없다.
+둘째, **토큰 권한은 `contents:write` 하나만 골랐다.** 커밋용 PAT를 fine-grained로 발급하고 필요한 레포의 contents 쓰기 외 권한은 주지 않았다(fine-grained PAT에 강제로 포함되는 `metadata:read`는 예외). 이 권한은 글 폴더에만 한정되지 않는다. 저장소의 다른 파일도 수정할 수 있으므로 토큰 자체는 여전히 보호해야 한다.
 
 ## 정직한 트레이드오프: beta 라이브러리를 프로덕션에
 
-이 admin의 인증은 **next-auth `^5.0.0-beta.32`** (Auth.js v5) 위에 서 있다. v5는 아직 정식 출시 전 beta다. 프로덕션에 beta 의존성을 넣는 건 분명한 리스크다 — breaking change, 문서 공백, 예상 못 한 동작.
+관리자 화면을 만들 당시 인증에는 **next-auth `^5.0.0-beta.32`** (Auth.js v5)를 썼다. 당시 정식 출시 전인 베타 버전이었다. 프로덕션에 beta 의존성을 넣는 건 분명한 리스크다 — breaking change, 문서 공백, 예상 못 한 동작.
 
 그럼에도 택한 이유는, v5의 App Router·서버 액션 통합 모델이 위의 3겹 구조(특히 서버 컴포넌트/액션에서 `auth()` 재호출)를 훨씬 자연스럽게 만들기 때문이다. 개인 블로그라 blast radius가 나 하나로 제한된다는 점도 감수 근거였다. 이런 결정은 "beta니까 무조건 피한다"가 아니라 **감당 가능한 실패 범위 안에서만 감수한다**가 맞다고 본다.
 
