@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
 import { getAllPosts } from "@/lib/mdx";
-import { getFeaturedProjects } from "@/lib/projects";
+import { getProjectShowcase } from "@/lib/projects";
 import { RESUME } from "@/constants/resume";
-import { HOME_PROJECTS, SITE } from "@/constants/site";
+import { SITE } from "@/constants/site";
 import { buildMetadata, personLd } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 import { Hero } from "@/components/home/hero";
 import { PostCard } from "@/components/blog/post-card";
-import { ProjectCard } from "@/components/project/project-card";
+import { FeaturedProjects } from "@/components/project/featured-projects";
 import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -37,48 +37,18 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
 
 export default function HomePage() {
   const recentPosts = getAllPosts().slice(0, 3);
-  const featured = getFeaturedProjects();
-  const select = (slugs: readonly string[]) =>
-    slugs.flatMap((slug) =>
-      featured.filter((project) => project.slug === slug),
-    );
-  const featuredCompany = select(HOME_PROJECTS.company);
-  const featuredPersonal = select(HOME_PROJECTS.personal);
+  const { featured } = getProjectShowcase();
 
   return (
     <Container>
       <JsonLd data={personLd()} />
       <Hero />
 
-      {(featuredCompany.length > 0 || featuredPersonal.length > 0) && (
+      {featured.length > 0 && (
         <section className="py-12">
           <SectionHeader title="대표 프로젝트" href="/projects" />
 
-          {featuredCompany.length > 0 && (
-            <div className="mt-6">
-              <h3 className="text-muted-foreground text-sm font-semibold">
-                회사 프로젝트
-              </h3>
-              <div className="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featuredCompany.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {featuredPersonal.length > 0 && (
-            <div className="mt-8">
-              <h3 className="text-muted-foreground text-sm font-semibold">
-                개인 프로젝트
-              </h3>
-              <div className="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featuredPersonal.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))}
-              </div>
-            </div>
-          )}
+          <FeaturedProjects projects={featured} />
         </section>
       )}
 

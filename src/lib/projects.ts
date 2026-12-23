@@ -3,6 +3,7 @@ import path from "node:path";
 
 import matter from "gray-matter";
 
+import { FEATURED_PROJECTS } from "@/constants/site";
 import type { Project, ProjectMeta } from "@/types/project";
 import type { CountItem } from "@/types/post";
 import { parseProjectFrontmatter } from "@/lib/project-frontmatter";
@@ -79,12 +80,25 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return allProjects().find((p) => p.slug === slug);
 }
 
-export function getFeaturedProjects(): ProjectMeta[] {
-  return getAllProjects().filter((p) => p.featured);
+// 홈과 공개 목록에만 대표 순서를 적용하고 관리 화면의 원래 순서는 유지한다.
+export function getProjectShowcase() {
+  const projects = getAllProjects();
+  const bySlug = new Map(projects.map((p) => [p.slug, p]));
+  const featured = [
+    ...FEATURED_PROJECTS.company,
+    ...FEATURED_PROJECTS.personal,
+  ].flatMap((slug) => {
+    const project = bySlug.get(slug);
+    if (!project?.featured) return [];
+    bySlug.delete(slug);
+    return [project];
+  });
+  return { featured, remaining: [...bySlug.values()] };
 }
 
 export function getProjectsByStack(stack: string): ProjectMeta[] {
-  return getAllProjects().filter((p) => p.stack.includes(stack));
+  const { featured, remaining } = getProjectShowcase();
+  return [...featured, ...remaining].filter((p) => p.stack.includes(stack));
 }
 
 export function getAllStacks(): CountItem[] {

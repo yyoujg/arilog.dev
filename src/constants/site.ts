@@ -9,13 +9,13 @@ export const SITE = {
   github: "https://github.com/yyoujg",
 } as const;
 
-export const HOME_PROJECTS = {
+export const FEATURED_PROJECTS = {
   company: [
     "multitenant-booking-saas",
     "ops-backoffice-concurrency",
     "design-system",
   ],
-  personal: ["moneytermi", "fqa", "sse-streaming"],
+  personal: ["moneytermi", "fqa"],
 } as const;
 
 export const PROJECT_QUESTIONS: Readonly<
