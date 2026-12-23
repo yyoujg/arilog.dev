@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Tags",
+  title: "태그별 글",
   description: "태그별 글 모음.",
   path: "/tags",
 });
@@ -16,7 +16,7 @@ export default function TagsPage() {
 
   return (
     <Container className="py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Tags</h1>
+      <h1 className="text-3xl font-bold tracking-tight">태그별 글</h1>
       <ul className="mt-8 flex flex-wrap gap-2">
         {tags.map((t) => (
           <li key={t.name}>

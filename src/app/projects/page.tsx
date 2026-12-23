@@ -7,8 +7,9 @@ import { ProjectCard } from "@/components/project/project-card";
 import { StackFilter } from "@/components/project/stack-filter";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Projects",
-  description: "아리가 만든 프로젝트 모음.",
+  title: "프로젝트",
+  description:
+    "호텔 예약과 결제, 운영 도구, 디자인 시스템을 만든 과정과 개인 프로젝트의 실험 결과를 모았습니다.",
   path: "/projects",
 });
 
@@ -20,7 +21,12 @@ export default function ProjectsPage() {
 
   return (
     <Container className="py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+      <h1 className="text-3xl font-bold tracking-tight">프로젝트</h1>
+      <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed break-keep">
+        회사 프로젝트 {companyProjects.length}개는 담당한 범위와 협업 과정을,
+        개인 프로젝트 {personalProjects.length}개는 직접 만든 기능과 검증 결과를
+        중심으로 정리했습니다.
+      </p>
       <div className="mt-6">
         <StackFilter stacks={stacks} />
       </div>

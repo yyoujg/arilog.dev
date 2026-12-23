@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ExternalLinkIcon } from "lucide-react";
 
+import { PROJECT_QUESTIONS } from "@/constants/site";
 import type { ProjectMeta } from "@/types/project";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Badge } from "@/components/ui/badge";
@@ -15,28 +16,43 @@ export function ProjectCard({
   // first-fold(홈 featured 첫 카드)에서만 true. LCP 요소를 즉시 로드한다.
   priority?: boolean;
 }) {
+  const question =
+    project.category === "company"
+      ? PROJECT_QUESTIONS[project.slug]
+      : undefined;
   return (
     <article className="border-border bg-card group flex flex-col overflow-hidden rounded-xl border">
       <Link href={`/projects/${project.slug}`} className="block">
-        <div className="bg-muted relative aspect-[16/9] overflow-hidden">
-          <Image
-            src={project.thumbnail}
-            alt={`${project.title} 썸네일`}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
-            className="object-cover transition-transform group-hover:scale-105"
-            // Next 16은 next/image의 priority를 deprecated. above-the-fold LCP는
-            // loading="eager" + fetchPriority="high"로 즉시·우선 로드한다.
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-          />
-        </div>
+        {question ? (
+          <div className="bg-muted/70 flex min-h-36 flex-col justify-between gap-4 border-b p-5">
+            <span className="text-muted-foreground text-xs font-medium">
+              {question[0]}
+            </span>
+            <p className="max-w-[19ch] text-lg leading-snug font-semibold tracking-tight break-keep">
+              {question[1]}
+            </p>
+          </div>
+        ) : (
+          <div className="bg-muted relative aspect-[16/9] overflow-hidden">
+            <Image
+              src={project.thumbnail}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+              className="object-cover transition-transform group-hover:scale-105"
+              // Next 16은 next/image의 priority를 deprecated. above-the-fold LCP는
+              // loading="eager" + fetchPriority="high"로 즉시·우선 로드한다.
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+            />
+          </div>
+        )}
         <div className="p-5">
           <p className="text-muted-foreground text-xs">{project.period}</p>
-          <h2 className="group-hover:text-primary mt-1 text-lg font-semibold tracking-tight transition-colors">
+          <h2 className="group-hover:text-primary mt-1 text-lg font-semibold tracking-tight break-keep transition-colors">
             {project.title}
           </h2>
-          <p className="text-muted-foreground mt-2 line-clamp-2 text-sm">
+          <p className="text-muted-foreground mt-2 text-sm leading-relaxed break-keep">
             {project.summary}
           </p>
         </div>

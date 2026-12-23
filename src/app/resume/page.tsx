@@ -10,8 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { ResumePrintButton } from "@/components/resume/resume-print-button";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Resume",
-  description: `${RESUME.name} 이력서.`,
+  title: "이력서",
+  description: RESUME.summary,
   path: "/resume",
 });
 
@@ -122,6 +122,10 @@ export default function ResumePage() {
 
         <section>
           <SectionTitle>경력</SectionTitle>
+          <p className="text-muted-foreground mb-5 text-sm">
+            2023년 5월부터 한 회사에서 맡은 프로젝트입니다. 기간이 겹치는 업무는
+            함께 진행했습니다.
+          </p>
           <div className="space-y-8">
             {experienceGroups.map((group, gi) => (
               <div key={gi}>

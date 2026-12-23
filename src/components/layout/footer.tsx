@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SITE } from "@/constants/site";
 import { Container } from "@/components/layout/container";
 import { GithubIcon } from "@/components/common/brand-icons";
@@ -53,6 +54,20 @@ export function Footer() {
         <p className="text-muted-foreground text-sm">
           &copy; {new Date().getFullYear()} {SITE.author}. All rights reserved.
         </p>
+        <nav
+          aria-label="추가 정보"
+          className="text-muted-foreground flex flex-wrap justify-center gap-4 text-sm"
+        >
+          <Link className="hover:text-foreground" href="/uses">
+            사용 도구
+          </Link>
+          <Link className="hover:text-foreground" href="/guestbook">
+            방명록
+          </Link>
+          <Link className="hover:text-foreground" href="/contact">
+            연락처
+          </Link>
+        </nav>
         <ul className="flex items-center gap-1">
           {links.map(({ href, label, Icon }) => (
             <li key={label}>

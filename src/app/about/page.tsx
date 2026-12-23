@@ -7,84 +7,58 @@ import { Container } from "@/components/layout/container";
 import { Timeline } from "@/components/about/timeline";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About",
-  description:
-    "Next.js·React로 멀티테넌트 예약 SaaS와 대규모 운영 시스템을 0→1로 설계·구축하는 4년차 프론트엔드 개발자입니다.",
+  title: "소개",
+  description: RESUME.summary,
   path: "/about",
 });
 
 const INTRO = [
-  "4년차 프론트엔드 개발자입니다. React·TypeScript·Next.js를 중심으로 개발합니다.",
-  "호텔 운영 어드민, 멀티테넌트 예약 SaaS, 사내 공통 디자인 시스템, 운영 백오피스를 제로베이스에서 설계·구축한 경험이 있습니다.",
-  "어드민에서는 도메인마다 흩어진 취소·예약 정책 입력을 하나의 폼 구조로 모았고, 예약 SaaS에서는 결제 승인·예약 등록 간 실패 구간을 설계했고, 디자인 시스템에서는 번들 크기 게이트의 측정 범위 결함을 발견해 교체했습니다.",
-  "저 혼자 빨라지는 것보다, 다음에 이 화면을 만들 사람이 빨라지는 구조를 만드는 데 관심이 있습니다.",
+  "2023년 5월부터 숙박 예약과 결제, 호텔 운영 화면을 개발해 온 아리입니다. 예약하는 고객과 그 예약을 관리하는 운영자 양쪽의 화면을 맡았습니다.",
+  "고객에게는 결제가 끝났는지가 중요하고, 운영자에게는 여러 객실 중 어느 객실이 저장되지 않았는지가 중요합니다. 그래서 오류 문구를 정하기 전에 서버가 어디까지 처리했는지, 화면에서 무엇을 다시 확인할 수 있는지부터 살핍니다.",
 ];
 
-// 대표 강점 3가지.
 const STRENGTHS = [
   {
-    label: "근거 있는 아키텍처 선택",
+    label: "결제 응답이 오지 않을 때",
     value:
-      "외부 상태 라이브러리 없이 RSC + URL + 경량 Context로 설계(App Router 정석), size-limit CI 가드로 번들 증가분을 정량 검증한 뒤에만 컴포넌트를 승인",
+      "결제를 다시 요청하지 않고 상태만 최대 두 번 조회합니다. 결과를 확정할 수 없다면 예약 내역을 확인하도록 안내합니다.",
+    href: "/projects/multitenant-booking-saas",
   },
   {
-    label: "복잡한 도메인을 구조로 정리",
+    label: "같은 객실을 연달아 저장할 때",
     value:
-      "시설·패키지·다이닝 3개 도메인의 취소·예약 정책 입력(최상위 9필드, 중첩 포함 최대 22필드)을 RHF Nested·조건부 렌더링으로 구조화",
+      "두 번째 저장이 실패하는 상황을 재현했습니다. 조회와 저장 응답에 담긴 수정 시각의 정밀도가 달라 백엔드와 기준을 맞췄습니다.",
+    href: "/projects/ops-backoffice-concurrency",
   },
   {
-    label: "도구를 의심하고 검증하는 원칙",
+    label: "번들 크기가 지나치게 작을 때",
     value:
-      "size-limit 게이트가 컴포넌트 스텁 파일 하나만 재고 의존 청크를 집계하지 못하던 측정 범위 결함을 직접 발견해 측정 방식을 교체",
+      "크기 검사에서 실제 컴포넌트가 불러오는 코드가 빠져 있었습니다. 진입 파일뿐 아니라 의존 코드도 함께 재도록 바꿨습니다.",
+    href: "/blog/posts/size-limit-bundle-measurement-gap",
   },
 ];
 
-// 본인 성과 실측치.
 const METRICS = [
   {
-    label: "단독 구축 규모",
-    value: "호텔 운영 어드민 30+ 페이지 · 50+ API · 100+ 컴포넌트",
-  },
-  {
-    label: "결함 발견",
-    value:
-      "size-limit 번들 게이트의 측정 범위 결함 발견·교체 (컴포넌트별 수십 배 언더카운트, 의존성 유무에 따라 편차)",
-  },
-  {
-    label: "원인 규명",
-    value:
-      "신고된 증상과 반대 방향의 결함을 같은 코드에서 발견 — 판매 불가 날짜가 포함된 예약이 통과되던 날짜 경계 버그",
-  },
-  {
-    label: "결제·보안",
-    value:
-      "결제·예약 상태 불일치를 판별해 재결제 유발 경로 차단 · 예약 식별정보 AES-256-GCM 봉인 토큰",
-  },
-  {
-    label: "성능",
-    value:
-      "예약 페이지 성능 기준선 수립 후 레저 상세 CLS 0.440 → 0.074 (Lighthouse 합성 측정, 동일 조건 재측정)",
-  },
-  {
-    label: "무코드 확장",
-    value: "신규 시설 추가 시 코드 변경 없이 설정만으로 확장",
-  },
-];
-
-const CAPABILITIES = [
-  {
-    area: "운영 어드민",
+    label: "예약 화면 · 개발망 데스크톱",
+    value: "화면 밀림 0.440 → 0.074",
     detail:
-      "대규모 관리자 화면 단독 설계 · 권한 라우팅 · 복합 폼 구조화 · 낙관적 잠금·부분 실패 처리",
+      "레저 상세 화면의 로딩 영역을 실제 갤러리 크기에 맞췄습니다. 변경 전후 각 3회 측정한 CLS 중앙값입니다.",
+    href: "/blog/posts/cls-skeleton-box-mismatch",
   },
   {
-    area: "디자인 시스템",
+    label: "머니터미 · 모바일 모의 환경",
+    value: "탭 키 입력 37회 → 0회",
     detail:
-      "2계층 토큰 · 컴포넌트 41종 · tsup 패키지화 · size-limit CI 게이트 · 소비 앱 CSS 통합",
+      "코스를 열 때 현재 학습 단계로 초점을 옮겼습니다. 이미 다른 곳에 초점이 있다면 그대로 둡니다.",
+    href: "/projects/moneytermi",
   },
   {
-    area: "도메인",
-    detail: "운영 백오피스 · 멀티테넌트 SaaS · 예약/결제 · 인증 · 멤버십",
+    label: "FQA · 예약 데모",
+    value: "시나리오 통과 1개 → 6개",
+    detail:
+      "데모에 넣은 결함 8개를 고친 뒤 같은 시나리오를 다시 실행했습니다. 재제출과 새로고침 후 결제 요청 횟수도 확인했습니다.",
+    href: "/projects/fqa",
   },
 ];
 
@@ -95,11 +69,13 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 export default function AboutPage() {
   return (
     <Container className="py-12">
-      <h1 className="text-3xl font-bold tracking-tight">About</h1>
+      <h1 className="text-3xl font-bold tracking-tight">
+        프론트엔드 개발자 아리
+      </h1>
 
       <div className="mt-10 space-y-12">
         <section>
-          <SectionTitle>소개</SectionTitle>
+          <SectionTitle>예약 서비스와 운영 도구를 만듭니다</SectionTitle>
           <div className="space-y-4">
             {INTRO.map((paragraph) => (
               <p key={paragraph} className="leading-relaxed">
@@ -110,7 +86,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <SectionTitle>핵심 강점</SectionTitle>
+          <SectionTitle>문제를 발견한 순간</SectionTitle>
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {STRENGTHS.map((item) => (
               <div
@@ -120,6 +96,13 @@ export default function AboutPage() {
                 <dt className="text-sm font-semibold">{item.label}</dt>
                 <dd className="text-muted-foreground mt-1 text-sm leading-relaxed">
                   {item.value}
+                  <Link
+                    className="mt-3 block underline underline-offset-4"
+                    href={item.href}
+                  >
+                    해결 과정 보기
+                    <span className="sr-only">: {item.label}</span>
+                  </Link>
                 </dd>
               </div>
             ))}
@@ -127,7 +110,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <SectionTitle>대표 지표</SectionTitle>
+          <SectionTitle>수정 전후를 비교한 기록</SectionTitle>
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {METRICS.map((metric) => (
               <div
@@ -137,24 +120,17 @@ export default function AboutPage() {
                 <dt className="text-muted-foreground text-sm">
                   {metric.label}
                 </dt>
-                <dd className="mt-1 font-semibold">{metric.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section>
-          <SectionTitle>핵심 역량</SectionTitle>
-          <dl className="divide-border divide-y">
-            {CAPABILITIES.map((item) => (
-              <div
-                key={item.area}
-                className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4"
-              >
-                <dt className="text-muted-foreground w-32 shrink-0 text-sm">
-                  {item.area}
-                </dt>
-                <dd className="text-sm">{item.detail}</dd>
+                <dd className="mt-1">
+                  <Link
+                    className="font-semibold underline underline-offset-4"
+                    href={metric.href}
+                  >
+                    {metric.value}
+                  </Link>
+                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                    {metric.detail}
+                  </p>
+                </dd>
               </div>
             ))}
           </dl>
@@ -167,7 +143,7 @@ export default function AboutPage() {
             href="/resume"
             className="text-muted-foreground hover:text-foreground mt-2 inline-block text-sm underline underline-offset-4 transition-colors"
           >
-            전체 경력 상세는 이력서에서 확인하세요 →
+            프로젝트별 담당 업무 보기 →
           </Link>
         </section>
       </div>

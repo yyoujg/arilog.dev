@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Categories",
+  title: "분야별 글",
   description: "카테고리별 글 모음.",
   path: "/categories",
 });
@@ -16,7 +16,7 @@ export default function CategoriesPage() {
 
   return (
     <Container className="py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Categories</h1>
+      <h1 className="text-3xl font-bold tracking-tight">분야별 글</h1>
       <ul className="mt-8 flex flex-wrap gap-3">
         {categories.map((c) => (
           <li key={c.name}>

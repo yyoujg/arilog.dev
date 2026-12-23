@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { getAllPosts } from "@/lib/mdx";
 import { getFeaturedProjects } from "@/lib/projects";
 import { RESUME } from "@/constants/resume";
-import { SITE } from "@/constants/site";
+import { HOME_PROJECTS, SITE } from "@/constants/site";
 import { buildMetadata, personLd } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 import { Hero } from "@/components/home/hero";
@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = buildMetadata({
+  title: "프론트엔드 개발자 아리의 작업 기록",
   description: SITE.description,
   path: "/",
 });
@@ -27,7 +28,8 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
         href={href}
         className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
       >
-        더보기 <ArrowRightIcon className="size-4" />
+        <span className="sr-only">{title} </span>더 보기{" "}
+        <ArrowRightIcon className="size-4" />
       </Link>
     </div>
   );
@@ -36,12 +38,12 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
 export default function HomePage() {
   const recentPosts = getAllPosts().slice(0, 3);
   const featured = getFeaturedProjects();
-  const featuredCompany = featured
-    .filter((p) => p.category === "company")
-    .slice(0, 2);
-  const featuredPersonal = featured
-    .filter((p) => p.category === "personal")
-    .slice(0, 2);
+  const select = (slugs: readonly string[]) =>
+    slugs.flatMap((slug) =>
+      featured.filter((project) => project.slug === slug),
+    );
+  const featuredCompany = select(HOME_PROJECTS.company);
+  const featuredPersonal = select(HOME_PROJECTS.personal);
 
   return (
     <Container>
@@ -50,7 +52,7 @@ export default function HomePage() {
 
       {(featuredCompany.length > 0 || featuredPersonal.length > 0) && (
         <section className="py-12">
-          <SectionHeader title="Featured Projects" href="/projects" />
+          <SectionHeader title="대표 프로젝트" href="/projects" />
 
           {featuredCompany.length > 0 && (
             <div className="mt-6">
@@ -58,13 +60,8 @@ export default function HomePage() {
                 회사 프로젝트
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featuredCompany.map((project, i) => (
-                  // 첫 카드만 priority(LCP 요소). 다 주면 대역폭 경합이 는다.
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    priority={i === 0}
-                  />
+                {featuredCompany.map((project) => (
+                  <ProjectCard key={project.slug} project={project} />
                 ))}
               </div>
             </div>
@@ -87,7 +84,7 @@ export default function HomePage() {
 
       {recentPosts.length > 0 && (
         <section className="py-12">
-          <SectionHeader title="Recent Posts" href="/blog" />
+          <SectionHeader title="최근 글" href="/blog" />
           <div className="mt-2">
             {recentPosts.map((post) => (
               <PostCard key={post.slug} post={post} />
@@ -97,7 +94,7 @@ export default function HomePage() {
       )}
 
       <section className="py-12">
-        <h2 className="text-2xl font-bold tracking-tight">Tech Stack</h2>
+        <SectionHeader title="사용 기술" href="/uses" />
         <div className="mt-6 space-y-3">
           {RESUME.skills.map((group) => (
             <div

@@ -12,10 +12,10 @@ export const RESUME: Resume = {
     "2023년 5월부터 Next.js와 React로 숙박 예약·결제 서비스와 호텔 운영 시스템을 개발했습니다. 결제 결과가 불분명하거나 여러 운영자의 수정이 겹칠 때 어떤 정보를 보여 줘야 하는지 살피고, 같은 문제가 반복되지 않도록 테스트를 작성합니다.",
   skills: [
     {
-      category: "Languages",
+      category: "기본 언어",
       items: ["JavaScript", "TypeScript", "HTML", "CSS"],
     },
-    { category: "Frameworks", items: ["React", "Next.js"] },
+    { category: "프레임워크", items: ["React", "Next.js"] },
     {
       category: "상태·폼",
       items: [
@@ -43,6 +43,9 @@ export const RESUME: Resume = {
         "Vite",
         "Vitest",
         "Playwright",
+        "Cypress",
+        "axe-core",
+        "Lighthouse",
         "tsup",
         "Storybook",
         "size-limit",
@@ -51,6 +54,7 @@ export const RESUME: Resume = {
     {
       category: "분석·API",
       items: [
+        "Sentry",
         "Google Analytics 4",
         "Google Tag Manager",
         "RESTful API",
@@ -63,14 +67,15 @@ export const RESUME: Resume = {
         "ESLint",
         "Prettier",
         "Git",
-        "GitLab",
+        "GitLab CI",
+        "GitHub Actions",
         "Jira",
         "Figma",
         "Claude Code",
         "OpenAI Codex",
       ],
     },
-    { category: "인프라", items: ["Nginx"] },
+    { category: "인프라", items: ["Nginx", "Vercel", "Supabase"] },
   ],
   experience: [
     {
@@ -133,7 +138,7 @@ export const RESUME: Resume = {
       description: [
         "로그인과 회원가입의 앱 연동 분기를 정리했습니다. 웹 요청을 한곳으로 통합하면서 동료가 구현한 iOS·Android 웹뷰 연동 코드 중 토큰 전달 부분을 이관했습니다.",
         "카카오 로그인 후 웹뷰에서 회원 정보와 등급을 앱에 전달했습니다. Android에서는 앱 함수를 호출하고 iOS에서는 메시지를 보냈습니다.",
-        "여러 요청에서 동시에 인증이 만료되면 토큰을 한 번만 갱신한 뒤 대기 중인 요청을 다시 보내도록 바꿨습니다.",
+        "인증 만료 응답(401)을 받으면 토큰을 갱신하고 원래 요청을 다시 보내는 인터셉터를 도입했습니다. 여러 요청을 대기열에 모아 한 번만 갱신하는 방식은 이후 동료가 추가했습니다.",
         "번역 문구를 화면에 반영하는 작업을 Google Sheets API로 자동화했습니다.",
       ],
     },
@@ -149,7 +154,7 @@ export const RESUME: Resume = {
     {
       company: COMPANY,
       role: "사내 포털 · 시설 관리 메뉴 이관 및 모노레포 구조 설계",
-      period: "2025.06 ~ 2025.11",
+      period: "2025.06 ~ 2025.07 · 2025.11",
       description: [
         "3인 팀에서 시설 관리 메뉴를 맡아 브랜드별 목록, 등록·수정 화면, 호텔 그룹 필터를 기존 포털의 작성 규칙에 맞게 이관했습니다.",
         "운영 앱 6종을 한 저장소에서 관리하고 공통 컴포넌트·유틸리티·타입을 별도 패키지로 분리하는 구조를 설계해 실행 가능한 형태로 제출했습니다.",
