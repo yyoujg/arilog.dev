@@ -62,16 +62,7 @@ draft: false
 
 같은 시기에 토큰·컴포넌트 파이프라인도 구축했다.
 
-```mermaid
-flowchart LR
-  A[Tokens Studio<br/>디자인 토큰] -->|수동 반영| T[tokens.json]
-  T --> B[scripts/build-tokens.mjs<br/>자체 빌드 스크립트]
-  B --> C[base 원시 팔레트]
-  C --> D[semantic alias]
-  D --> E[컴포넌트<br/>semantic만 참조]
-  E --> F[tsup<br/>CSS 사전 컴파일 동봉]
-  F --> G[소비 측<br/>import 2줄]
-```
+![디자인 토큰을 tokens.json으로 옮기고 빌드 스크립트, 두 계층의 토큰, 컴포넌트, tsup을 거쳐 앱에서 사용하는 과정](/images/posts/design-token-pipeline.svg "디자인 토큰이 앱에 전달되기까지")
 
 - **2계층 토큰**: `base` 원시 팔레트 + `semantic` alias. 컴포넌트는 semantic만 참조해 하드코딩 값을 줄였다.
 - **패키지화**: tsup으로 CSS를 사전 컴파일해 동봉 → 소비 측은 import 2줄로 사용.
