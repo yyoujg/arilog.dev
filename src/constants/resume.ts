@@ -80,7 +80,7 @@ export const RESUME: Resume = {
   experience: [
     {
       company: COMPANY,
-      role: "숙박 운영 백오피스 · 프론트엔드 1인 담당",
+      role: "숙박 운영 백오피스 · 숙박 화면 프론트엔드 담당",
       period: "2026.07 ~ 현재",
       description: [
         "객실과 패키지, 판매 채널을 관리하는 화면을 초기 설정부터 맡아 인증, 접근 권한, 데이터 조회와 저장을 구현했습니다.",
