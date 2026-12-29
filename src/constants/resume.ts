@@ -9,73 +9,19 @@ export const RESUME: Resume = {
   name: SITE.author,
   title: "프론트엔드 개발자",
   summary:
-    "2023년 5월부터 Next.js와 React로 숙박 예약·결제 서비스와 호텔 운영 시스템을 개발했습니다. 결제 결과가 불분명하거나 여러 운영자의 수정이 겹칠 때 어떤 정보를 보여 줘야 하는지 살피고, 같은 문제가 반복되지 않도록 테스트를 작성합니다.",
+    "2023년 5월부터 Next.js와 React로 숙박 예약·결제 서비스와 호텔 운영 시스템을 개발했습니다. 명세에 없는 동작은 기획자에게 대안을 제안해 정하고, 저장 오류는 원인과 재현 조건을 찾아 백엔드에 전달해 해결했습니다.",
   skills: [
     {
-      category: "기본 언어",
-      items: ["JavaScript", "TypeScript", "HTML", "CSS"],
+      category: "언어·프레임워크",
+      items: ["TypeScript", "JavaScript", "React", "Next.js"],
     },
-    { category: "프레임워크", items: ["React", "Next.js"] },
     {
       category: "상태·폼",
-      items: [
-        "TanStack Query",
-        "Recoil",
-        "Jotai",
-        "Zustand",
-        "React Hook Form",
-      ],
+      items: ["TanStack Query", "Zustand", "React Hook Form"],
     },
-    {
-      category: "스타일링",
-      items: [
-        "Tailwind CSS",
-        "cva",
-        "tailwind-merge",
-        "Material UI",
-        "Emotion",
-        "Styled Components",
-      ],
-    },
-    {
-      category: "빌드·테스트",
-      items: [
-        "Vite",
-        "Vitest",
-        "Playwright",
-        "Cypress",
-        "axe-core",
-        "Lighthouse",
-        "tsup",
-        "Storybook",
-        "size-limit",
-      ],
-    },
-    {
-      category: "분석·API",
-      items: [
-        "Sentry",
-        "Google Analytics 4",
-        "Google Tag Manager",
-        "RESTful API",
-        "OAuth",
-      ],
-    },
-    {
-      category: "품질·협업",
-      items: [
-        "ESLint",
-        "Prettier",
-        "Git",
-        "GitLab CI",
-        "GitHub Actions",
-        "Jira",
-        "Figma",
-        "Claude Code",
-        "OpenAI Codex",
-      ],
-    },
-    { category: "인프라", items: ["Nginx", "Vercel", "Supabase"] },
+    { category: "스타일링", items: ["Tailwind CSS", "Storybook"] },
+    { category: "빌드·테스트", items: ["Vite", "Vitest", "Playwright"] },
+    { category: "모니터링", items: ["Sentry"] },
   ],
   experience: [
     {
@@ -84,9 +30,11 @@ export const RESUME: Resume = {
       period: "2026.07 ~ 현재",
       description: [
         "객실과 패키지, 판매 채널을 관리하는 화면을 초기 설정부터 맡아 인증, 접근 권한, 데이터 조회와 저장을 구현했습니다.",
-        "같은 객실을 연달아 저장하면 두 번째 요청이 거절되는 문제를 재현했습니다. 저장과 조회 응답에서 수정 시각의 정밀도가 달라 백엔드와 기준을 맞췄습니다.",
+        "같은 객실을 연달아 저장하면 두 번째 요청이 거절되는 문제를 재현했습니다. 수정 시각이 저장 응답은 마이크로초, 조회 응답은 초 단위인 것이 원인이었습니다. 백엔드에 전달해 두 응답의 단위를 통일했습니다.",
+        "판매 채널에서는 동시에 보낸 수정 요청 세 건이 모두 성공하는 문제를 개발 환경에서 재현해 백엔드에 전달했습니다. 수정 후 같은 조건에서 한 건만 성공하고 두 건은 충돌하는지 확인했습니다.",
         "일괄 수정에서는 한 건이 실패해도 나머지는 저장하고, 실패한 항목과 사유를 따로 표시했습니다.",
-        "요금·재고 기획 171개 항목을 대조해 구현 차이와 정책이 정해지지 않은 항목을 구분했습니다. 여러 날짜의 값이 다르면 혼합으로 표시하고, 빈칸과 0은 다르게 처리했습니다.",
+        "요금·재고 기획 171개 항목을 대조해 구현 차이 21건과 미정 정책 66건을 구분했습니다. 명세와 다른 인수조건 3건은 기획자에게 알려 고쳤고, 명세에 없던 공급 채널 동기화 기간은 세 가지 방식을 제안해 정했습니다.",
+        "여러 날짜의 값이 다르면 '혼합'으로 표시하고, 빈칸은 기존 값을 유지하며 0은 0으로 저장하도록 구현했습니다. 요금·재고 조회·저장 API는 개발 환경에서 검증했으며 운영에는 아직 반영하지 않았습니다.",
       ],
     },
     {

@@ -78,7 +78,7 @@ export default function ResumePage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{RESUME.name}</h1>
           <p className="text-muted-foreground mt-1">{RESUME.title}</p>
-          <p className="mt-3 max-w-prose">{RESUME.summary}</p>
+          <p className="mt-3 max-w-prose break-keep">{RESUME.summary}</p>
           <div className="text-muted-foreground mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <a href={`mailto:${SITE.email}`} className="hover:text-foreground">
               {SITE.email}
@@ -141,7 +141,7 @@ export default function ResumePage() {
                       </div>
                       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                         {exp.description.map((d, j) => (
-                          <li key={j} className="break-words">
+                          <li key={j} className="break-words break-keep">
                             {d}
                           </li>
                         ))}
