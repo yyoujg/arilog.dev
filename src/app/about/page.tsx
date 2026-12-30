@@ -13,28 +13,35 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const INTRO = [
-  "2023년 5월부터 숙박 예약과 결제, 호텔 운영 화면을 개발해 온 아리입니다. 예약하는 고객과 그 예약을 관리하는 운영자 양쪽의 화면을 맡았습니다.",
-  "고객에게는 결제가 끝났는지가 중요하고, 운영자에게는 여러 객실 중 어느 객실이 저장되지 않았는지가 중요합니다. 그래서 오류 문구를 정하기 전에 서버가 어디까지 처리했는지, 화면에서 무엇을 다시 확인할 수 있는지부터 살핍니다.",
+  "안녕하세요. 프론트엔드 개발자 아리입니다. 2023년 5월부터 React와 Next.js로 숙박·레저 예약 서비스와 호텔 운영 시스템을 개발하고 있습니다.",
+  "예약하는 고객의 화면과 그 예약을 관리하는 운영자의 화면을 모두 맡았습니다. 기획에 정해지지 않은 동작이 있으면 대안을 제안해 정하고, 저장 오류는 다시 일어나는 조건을 찾아 백엔드 개발자에게 전달합니다.",
+  "결제나 저장이 중간에 실패해도 무엇이 처리됐고 무엇이 남았는지 화면만 보고 알 수 있게 만드는 일을 중요하게 생각합니다.",
 ];
 
 const STRENGTHS = [
   {
-    label: "결제 응답이 오지 않을 때",
+    label: "결과를 알 수 없는 상황까지 챙기는 예외 처리",
     value:
-      "결제를 다시 요청하지 않고 상태만 최대 두 번 조회합니다. 결과를 확정할 수 없다면 예약 내역을 확인하도록 안내합니다.",
+      "결제 응답이 끊기면 다시 결제하지 않고 예약 상태를 최대 두 번 조회합니다. 그래도 알 수 없으면 예약 내역을 확인하도록 안내합니다.",
     href: "/projects/multitenant-booking-saas",
   },
   {
-    label: "같은 객실을 연달아 저장할 때",
+    label: "증상보다 원인을 먼저 찾는 문제 해결",
     value:
-      "두 번째 저장이 실패하는 상황을 재현했습니다. 조회 응답은 초, 저장 응답은 마이크로초 단위로 수정 시각을 보내는 것이 원인이었습니다. 백엔드에 전달해 두 응답의 단위를 통일했습니다.",
+      "연달아 저장하면 두 번째 요청이 거절되는 원인이 조회와 저장 응답의 시각 단위 차이임을 찾았습니다. 백엔드에 전달해 단위를 통일했습니다.",
     href: "/projects/ops-backoffice-concurrency",
   },
   {
-    label: "번들 크기가 지나치게 작을 때",
+    label: "복잡한 운영 정책을 화면으로 옮기는 구현",
     value:
-      "크기 검사에서 실제 컴포넌트가 불러오는 코드가 빠져 있었습니다. 진입 파일뿐 아니라 의존 코드도 함께 재도록 바꿨습니다.",
-    href: "/blog/posts/size-limit-bundle-measurement-gap",
+      "호텔 운영 어드민의 프론트엔드를 혼자 맡아 화면 30개 이상을 만들었습니다. 선택한 정책에 필요한 입력란만 보이도록 했습니다.",
+    href: "/projects/ops-admin-standalone",
+  },
+  {
+    label: "AI가 만든 코드도 직접 확인하는 습관",
+    value:
+      "빌드가 통과해도 화면을 열어 콘솔 오류를 확인합니다. AI에게는 확인하지 못한 항목을 따로 적게 합니다.",
+    href: "/blog/posts/ai-cannot-see-the-render",
   },
 ];
 
@@ -75,10 +82,10 @@ export default function AboutPage() {
 
       <div className="mt-10 space-y-12">
         <section>
-          <SectionTitle>예약 서비스와 운영 도구를 만듭니다</SectionTitle>
+          <SectionTitle>예약 서비스와 호텔 운영 화면을 만듭니다</SectionTitle>
           <div className="space-y-4">
             {INTRO.map((paragraph) => (
-              <p key={paragraph} className="leading-relaxed">
+              <p key={paragraph} className="leading-relaxed break-keep">
                 {paragraph}
               </p>
             ))}
@@ -86,21 +93,21 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <SectionTitle>문제를 발견한 순간</SectionTitle>
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <SectionTitle>핵심 강점</SectionTitle>
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {STRENGTHS.map((item) => (
               <div
                 key={item.label}
                 className="border-border rounded-lg border p-4"
               >
-                <dt className="text-sm font-semibold">{item.label}</dt>
-                <dd className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                <dt className="font-semibold break-keep">{item.label}</dt>
+                <dd className="text-muted-foreground mt-2 text-sm leading-relaxed break-keep">
                   {item.value}
                   <Link
                     className="mt-3 block underline underline-offset-4"
                     href={item.href}
                   >
-                    해결 과정 보기
+                    자세히 보기
                     <span className="sr-only">: {item.label}</span>
                   </Link>
                 </dd>
@@ -127,7 +134,7 @@ export default function AboutPage() {
                   >
                     {metric.value}
                   </Link>
-                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed break-keep">
                     {metric.detail}
                   </p>
                 </dd>

@@ -2,7 +2,7 @@ export const SITE = {
   name: "Ari.dev",
   title: "Ari.dev",
   description:
-    "프론트엔드 개발자 아리의 작업 기록. 숙박 예약과 결제, 호텔 운영 화면을 만들며 마주친 문제와 검증 과정을 소개합니다.",
+    "프론트엔드 개발자 아리의 작업 기록. 숙박 예약과 결제, 호텔 운영 화면을 만들며 겪은 문제와 해결 과정을 기록합니다.",
   url: "https://arilog.dev",
   author: "Ari",
   email: "andn1026@gmail.com",
