@@ -141,6 +141,10 @@
 }
 
 @layer base {
+  html {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   * {
     @apply border-border outline-ring/50;
   }

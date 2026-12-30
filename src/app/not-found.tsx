@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button-variants";
 
@@ -12,11 +11,16 @@ export default function NotFound() {
         페이지를 찾을 수 없습니다
       </h1>
       <p className="text-muted-foreground mt-4">
-        요청하신 페이지가 없거나 이동되었습니다.
+        주소가 바뀌었거나 없는 페이지입니다. 찾던 글은 블로그에서 검색해 보세요.
       </p>
-      <Link href="/" className={cn(buttonVariants(), "mt-8")}>
-        홈으로
-      </Link>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link href="/blog" className={buttonVariants()}>
+          블로그 보기
+        </Link>
+        <Link href="/" className={buttonVariants({ variant: "outline" })}>
+          홈으로
+        </Link>
+      </div>
     </Container>
   );
 }

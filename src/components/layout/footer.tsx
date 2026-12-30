@@ -62,7 +62,7 @@ export function Footer() {
             사용 도구
           </Link>
           <Link className="hover:text-foreground" href="/guestbook">
-            방명록
+            의견 보내기
           </Link>
           <Link className="hover:text-foreground" href="/contact">
             연락처

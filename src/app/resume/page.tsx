@@ -56,9 +56,9 @@ function ProjectList({
 }
 
 export default function ResumePage() {
-  const projects = getAllProjects();
-  const companyProjects = projects.filter((p) => p.category === "company");
-  const personalProjects = projects.filter((p) => p.category === "personal");
+  const personalProjects = getAllProjects().filter(
+    (p) => p.category === "personal",
+  );
 
   const experienceGroups = RESUME.experience.reduce<
     { company: string; items: typeof RESUME.experience }[]
@@ -124,7 +124,11 @@ export default function ResumePage() {
           <SectionTitle>경력</SectionTitle>
           <p className="text-muted-foreground mb-5 text-sm">
             2023년 5월부터 한 회사에서 맡은 프로젝트입니다. 기간이 겹치는 업무는
-            함께 진행했습니다.
+            함께 진행했습니다. 문제의 원인과 해결 과정은{" "}
+            <Link href="/projects" className="underline underline-offset-4">
+              프로젝트
+            </Link>
+            에 자세히 적었습니다.
           </p>
           <div className="space-y-8">
             {experienceGroups.map((group, gi) => (
@@ -152,11 +156,6 @@ export default function ResumePage() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section>
-          <SectionTitle>회사 프로젝트</SectionTitle>
-          <ProjectList projects={companyProjects} />
         </section>
 
         <section>

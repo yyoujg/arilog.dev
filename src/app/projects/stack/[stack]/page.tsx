@@ -18,7 +18,7 @@ export async function generateMetadata(
   const name = decodeURIComponent(stack);
   return buildMetadata({
     title: `${name} 프로젝트`,
-    description: `${name}를 사용한 프로젝트.`,
+    description: `${name} 기술을 사용한 프로젝트를 모았습니다.`,
     path: `/projects/stack/${encodeURIComponent(name)}`,
   });
 }

@@ -17,16 +17,18 @@ export function PostCard({ post }: { post: PostMetaType }) {
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <PostMeta date={post.date} category={post.category} />
         <ul className="flex flex-wrap gap-1.5">
-          {post.tags.map((tag) => (
-            <li key={tag}>
-              <Link
-                href={`/tags/${encodeURIComponent(tag)}`}
-                className="bg-muted text-muted-foreground hover:text-foreground rounded-md px-2 py-0.5 text-xs transition-colors"
-              >
-                #{tag}
-              </Link>
-            </li>
-          ))}
+          {post.tags
+            .filter((tag) => tag !== post.category)
+            .map((tag) => (
+              <li key={tag}>
+                <Link
+                  href={`/tags/${encodeURIComponent(tag)}`}
+                  className="bg-muted text-muted-foreground hover:text-foreground rounded-md px-2 py-0.5 text-xs transition-colors"
+                >
+                  #{tag}
+                </Link>
+              </li>
+            ))}
         </ul>
       </div>
     </article>

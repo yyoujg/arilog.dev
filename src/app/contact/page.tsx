@@ -18,8 +18,8 @@ export default function ContactPage() {
     <Container className="py-16">
       <h1 className="text-3xl font-bold tracking-tight">연락처</h1>
       <p className="mt-5 max-w-xl leading-relaxed break-keep">
-        채용이나 협업에 관한 이야기는 메일로 보내 주세요. 어떤 서비스에서 어떤
-        역할을 맡을 사람을 찾고 계신지 알려 주시면 도움이 됩니다.
+        채용이나 협업에 관한 이야기는 메일로 보내 주세요. 회사와 서비스, 맡을
+        역할을 함께 적어 주시면 답변드리기 쉽습니다.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a className={buttonVariants()} href={`mailto:${SITE.email}`}>
@@ -40,9 +40,9 @@ export default function ContactPage() {
           </Link>
           에는 프로젝트마다 맡은 일을,{" "}
           <Link className="underline underline-offset-4" href="/projects">
-            프로젝트 상세
+            프로젝트
           </Link>
-          에는 문제를 재현하고 해결한 과정을 정리했습니다.
+          에는 문제의 원인과 해결 과정을 정리했습니다.
         </p>
       </section>
     </Container>

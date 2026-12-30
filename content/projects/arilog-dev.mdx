@@ -1,14 +1,14 @@
 ---
 title: arilog.dev
 summary: 기술 글과 프로젝트를 한곳에서 관리하는 포트폴리오입니다. 빌드에서 놓친 화면 오류를 찾기 위해 사이트맵의 모든 주소를 브라우저로 검사합니다.
-period: 2026.07 - 진행 중
+period: 2026.07 - 현재
 role: 개인 프로젝트 (기획·개발)
 category: personal
 stack:
   - Next.js
   - React
   - TypeScript
-  - TailwindCSS
+  - Tailwind CSS
   - MDX
   - shadcn/ui
 github: https://github.com/yyoujg/arilog.dev
@@ -18,84 +18,39 @@ draft: false
 order: 11
 ---
 
-## 서비스 소개
+이 사이트는 기술 글과 프로젝트, 이력서를 함께 관리하려고 직접 만들었다. 프로젝트 정보는 한 번만 적으면 홈과 [프로젝트](/projects), [이력서](/resume)에 같이 반영된다.
 
-이 사이트에서는 [블로그](/blog)에 문제를 재현한 과정과 코드를 남기고, [프로젝트](/projects)에는 맡은 역할과 검증 결과를 정리한다. [이력서](/resume)와 홈에서 같은 프로젝트 정보를 읽도록 해 제목과 설명을 따로 수정할 필요가 없다.
+글은 데이터베이스 없이 MDX 파일로 저장한다. 글을 읽고 화면으로 바꾸는 일은 서버에서 끝내고, 검색창처럼 눌러서 쓰는 부분만 브라우저에서 실행한다.
 
-## 아키텍처
+## 잘못 쓴 글이 조용히 공개되지 않게 하기
 
-Next.js 16 App Router 기반의 서버 컴포넌트 우선 구조다. 데이터 접근(파일 시스템,
-MDX 파싱, 인덱싱)은 `src/lib`에 격리하고, 상호작용이 필요한 최하단 컴포넌트에만
-`"use client"` 경계를 둔다.
+MDX 글에서 컴포넌트에 값을 넘겼는데 화면에는 아무것도 나오지 않은 적이 있다. 글을 변환하는 라이브러리가 보안을 위해 자바스크립트 표현식을 지우고 있었다. 오류도 경고도 없었다.
 
-- 콘텐츠: `content/**/*.mdx`. `gray-matter`로 frontmatter 분리, zod로 검증
-- 렌더링: `next-mdx-remote/rsc` + `remark-gfm` + `rehype-slug`
-- 하이라이트: Shiki 듀얼 테마(light/dark)를 CSS 변수로 연결
+보안 설정은 그대로 두고, 지워질 표현식이 글에 있으면 **빌드를 멈추는 검사**를 만들었다. 본문에 넣은 이미지 파일이 없을 때도 빌드가 멈춘다.
 
-## 기술 스택과 선택 이유
+## 이미지가 있는 글에서만 난 오류
 
-| 선택                | 이유                                                 |
-| ------------------- | ---------------------------------------------------- |
-| App Router          | 상호작용이 없는 화면의 코드를 브라우저로 보내지 않음 |
-| next-mdx-remote/rsc | Turbopack 기본 환경에서 webpack 로더 의존을 피함     |
-| TailwindCSS v4      | 토큰 기반 디자인 시스템을 `@theme`로 관리            |
-| Shiki               | 빌드 타임 하이라이트로 런타임 JS 비용 0              |
-
-## 폴더 구조
-
-```text title="구조 요약"
-src/
-  app/          라우트
-  components/   common / layout / blog / project / ui
-  lib/          mdx, projects, shiki, 검증 유틸
-  constants/    site, resume, nav
-content/
-  <category>/   블로그 글
-  projects/     프로젝트
-```
-
-## 트러블슈팅
-
-### 서버에서 링크 버튼 하나를 그리려다 빌드가 멈췄다
-
-- **문제**: 서버 컴포넌트에서 `Button`을 import하면 `createContext is not a function`으로 빌드 실패.
-- **원인**: `@radix-ui/react-slot`이 `"use client"` 없이 모듈 최상단에서 `React.createContext`를 호출한다. 서버(RSC) 환경에는 `createContext`가 없다.
-- **해결**: `buttonVariants`를 Slot을 import하지 않는 별도 파일로 분리하고, 서버 컴포넌트의 링크 버튼은 `buttonVariants()` + `next/link` 조합으로 렌더한다.
-- **결과**: 불필요한 클라이언트 경계 없이 서버 컴포넌트를 유지.
-
-### MDX 표현식이 조용히 사라지는 문제
-
-<Callout type="warn">
-  `next-mdx-remote`는 기본값 `blockJS: true`로 JS 표현식을 제거한다. `{expr}`
-  자식과 `prop={expr}` 표현식 속성이 경고 없이 사라진다.
-</Callout>
-
-- **원인**: 보안용 `removeJavaScriptExpressions` 플러그인이 표현식을 스트립한다.
-- **해결**: `blockJS: true`를 유지하되, 표현식·import/export를 빌드 타임에 잡는 자체 MDX 린트를 추가했다.
-
-### 이미지 hydration 불일치
-
-단독 줄 마크다운 이미지는 remark가 `<p>`로 감싼다. 이미지 컴포넌트가 `<figure>`를
-렌더하면 `<p>` 안에 블록 요소가 들어가 HTML 명세를 위반하고, hydration 단계에서만
-드러난다. 무의존성 rehype 플러그인으로 이미지만 든 `<p>`를 해제해 해결했다.
+이미지만 있는 줄은 변환 과정에서 문단 태그 `<p>`로 감싸진다. 이미지 컴포넌트는 `<figure>`를 쓰는데 `<p>` 안에는 넣을 수 없는 태그라 브라우저 콘솔에 오류가 났다. 이미지만 든 문단은 `<p>`를 벗기는 변환 단계를 추가해 해결했다.
 
 ![MDX 렌더 파이프라인(MDXRemote → remark·rehype → RSC)](/images/projects/mdx-pipeline.webp "MDX 파이프라인 개요")
 
-### 관련 글
+## 버튼 하나 때문에 멈춘 빌드
 
-- [서버 컴포넌트에서 버튼을 가져올 때 빌드가 멈춘 이유](/blog/react/rsc-button-createcontext)
-- [MDX 컴포넌트의 속성이 사라지는 이유](/blog/nextjs/mdx-blockjs-props-stripped)
-- [DB 없는 블로그의 관리자 화면에서 인증을 세 번 확인하는 이유](/blog/posts/admin-cms-three-layer-auth)
-- [서버 액션이 반환한 클라이언트 컴포넌트가 프로덕션에서만 실패한 이유](/blog/posts/server-action-client-manifest-missing)
-- [MDX 이미지에서 figure 태그 중첩 오류가 난 이유](/blog/mdx/figure-cannot-be-descendant-of-p)
-- [빌드가 통과해도 화면을 따로 확인하는 이유](/blog/posts/ai-cannot-see-the-render)
+서버에서 그리는 화면에 공통 버튼을 넣자 빌드가 실패했다. 버튼이 쓰는 라이브러리가 브라우저용 기능을 바로 호출하는 것이 원인이었다. 버튼의 스타일만 별도 파일로 나누고 링크에는 그 스타일만 적용했다. 버튼 때문에 화면 전체를 브라우저에서 실행하지 않아도 된다.
 
 ## 빌드가 통과한 뒤 확인하는 것
 
-브라우저는 잘못 중첩된 태그를 읽을 때 구조를 고쳐 버린다. 화면에서 보이는 요소만 확인하면 서버가 보낸 원문에 문제가 있었는지 놓칠 수 있다. 그래서 Playwright로 사이트맵에 있는 주소를 열고 응답 원문과 브라우저 콘솔을 함께 확인한다.
+브라우저는 잘못된 태그 구조를 고쳐서 보여 준다. 화면만 보면 서버가 보낸 HTML에 문제가 있어도 놓칠 수 있다. 그래서 Playwright로 사이트맵의 모든 주소를 열어 HTML 원문과 브라우저 콘솔을 함께 검사한다.
 
-- 각 페이지의 응답 코드와 문단 안에 잘못 들어간 블록 요소를 검사한다.
-- 너비 375, 768, 1,440픽셀에서 페이지가 화면보다 넓어지는지 확인한다.
-- 검색창을 키보드로 열고 실제 글 제목으로 검색한 뒤 결과를 선택해 주소가 바뀌는지 확인한다.
+- 각 페이지의 응답 코드와 태그 구조를 확인한다.
+- 너비 375, 768, 1,440픽셀에서 화면이 옆으로 넘치는지 확인한다.
+- 검색창을 키보드로 열고 글을 찾아 이동할 수 있는지 확인한다.
 
-글을 발행할 때는 본문뿐 아니라 검색 결과도 함께 확인해야 한다. 검색 목록은 빌드 전에 따로 만들며, 아직 발행하지 않은 글은 그 목록에서 제외한다.
+### 관련 글
+
+- [서버 컴포넌트에서 shadcn Button을 쓰면 createContext is not a function이 나는 이유](/blog/react/rsc-button-createcontext)
+- [next-mdx-remote에서 컴포넌트 props가 사라질 때](/blog/nextjs/mdx-blockjs-props-stripped)
+- [DB 없는 블로그의 관리자 화면에서 인증을 세 번 확인하는 이유](/blog/posts/admin-cms-three-layer-auth)
+- [서버 액션이 반환한 클라이언트 컴포넌트가 프로덕션에서만 실패한 이유](/blog/posts/server-action-client-manifest-missing)
+- [MDX 이미지에서 figure cannot be a descendant of p 오류가 난 이유](/blog/mdx/figure-cannot-be-descendant-of-p)
+- [빌드가 통과해도 화면을 따로 확인하는 이유](/blog/posts/ai-cannot-see-the-render)
