@@ -34,6 +34,10 @@ export const frontmatterSchema = z.preprocess(
         .regex(dateRegex, "YYYY-MM-DD 형식이어야 함")
         .refine((v) => !Number.isNaN(Date.parse(v)), "유효한 날짜가 아님"),
     ),
+    workedAt: z
+      .string()
+      .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "YYYY-MM 형식이어야 함")
+      .optional(),
     category: z.string().min(1).default("미분류"),
     tags: z.array(z.string().min(1)).min(1),
     thumbnail: z.string().optional(),

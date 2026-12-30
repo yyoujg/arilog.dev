@@ -1,7 +1,8 @@
 export interface Frontmatter {
   title: string;
   description: string;
-  date: string; // YYYY-MM-DD
+  date: string; // 글을 쓴 날. YYYY-MM-DD
+  workedAt?: string; // 글에서 다룬 작업을 한 달. 글 쓴 때와 다를 때만. YYYY-MM
   category: string;
   tags: string[];
   thumbnail?: string;

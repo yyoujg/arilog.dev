@@ -43,6 +43,7 @@ export interface PostFormInput {
   title: string;
   description: string;
   date: string;
+  workedAt?: string;
   category: string;
   tags: string[];
   thumbnail?: string;
@@ -162,6 +163,7 @@ async function buildFileContent(input: PostFormInput): Promise<string> {
     tags: input.tags,
     draft: input.draft ?? false,
   };
+  if (input.workedAt) frontmatterData.workedAt = input.workedAt;
   if (input.thumbnail) frontmatterData.thumbnail = input.thumbnail;
   if (input.series) frontmatterData.series = input.series;
 

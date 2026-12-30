@@ -20,7 +20,8 @@ TODO: 확인 필요 — 그 외 제작 동기(예: 특정 사이드 프로젝트
   글 slug가 `<카테고리>/<파일>` 2단계 구조를 지키는지도 로드 시점에 검사한다
   ([`src/lib/mdx.ts`](src/lib/mdx.ts)).
   - **읽기는 관대하게, 쓰기는 엄격하게** — 필수: `title`, `description`(구
-    필드명 `summary`도 허용), `date`(`YYYY-MM-DD`), `tags`(1개 이상). `category`
+    필드명 `summary`도 허용), `date`(`YYYY-MM-DD`), `tags`(1개 이상). 선택:
+    `workedAt`(`YYYY-MM`, 작업한 달이 글 쓴 때와 다를 때). `category`
     누락 시 "미분류", `draft` 누락 시 `false`(공개)로 기본값 처리한다 —
     필드 하나가 없다고 글이 목록에서 조용히 사라지지 않는다. 단 admin
     저장 경로([`src/lib/admin/actions.tsx`](src/lib/admin/actions.tsx))는

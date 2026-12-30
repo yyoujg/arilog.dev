@@ -179,7 +179,8 @@ Frontmatter는 zod로 검증하고, **검증 실패 시 빌드를 실패시킨�
 ---
 title: string # 필수
 description: string # 필수, 메타 description으로 사용
-date: YYYY-MM-DD # 필수
+date: YYYY-MM-DD # 필수, 글을 쓴 날
+workedAt: YYYY-MM? # 선택, 글에서 다룬 작업을 한 달이 글 쓴 때와 다를 때
 category: string # 필수
 tags: string[] # 필수
 thumbnail: string? # 선택
