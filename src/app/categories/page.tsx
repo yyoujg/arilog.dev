@@ -16,7 +16,7 @@ export default function CategoriesPage() {
   const categories = getAllCategories();
 
   return (
-    <Container className="py-12">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">분야별 글</h1>
       <p className="text-muted-foreground mt-3">
         글은 한 분야에만 들어 있습니다. 숫자는 글의 개수입니다.

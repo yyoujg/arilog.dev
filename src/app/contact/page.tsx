@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <Container className="py-16">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">연락처</h1>
       <p className="mt-5 max-w-xl leading-relaxed break-keep">
         채용이나 협업에 관한 이야기는 메일로 보내 주세요. 회사와 서비스, 맡을

@@ -31,25 +31,16 @@ function useActiveHeading(ids: string[]): string {
   return active;
 }
 
-function TocLinks({
-  toc,
-  active,
-  onNavigate,
-}: {
-  toc: TocItem[];
-  active: string;
-  onNavigate?: () => void;
-}) {
+function TocLinks({ toc, active }: { toc: TocItem[]; active?: string }) {
   return (
     <ul className="space-y-1 text-sm">
       {toc.map((item) => (
         <li key={item.id} className={cn(item.level === 3 && "pl-4")}>
           <a
             href={`#${item.id}`}
-            onClick={onNavigate}
             aria-current={active === item.id ? "location" : undefined}
             className={cn(
-              "block py-1 transition-colors",
+              "block py-2 transition-colors lg:py-1",
               active === item.id
                 ? "text-primary font-semibold"
                 : "text-muted-foreground hover:text-foreground",
@@ -68,25 +59,28 @@ export function Toc({ toc }: { toc: TocItem[] }) {
   if (!toc.length) return null;
 
   return (
-    <>
-      {/* 데스크톱: 우측 sticky */}
-      <nav
-        aria-label="목차"
-        className="sticky top-20 hidden max-h-[calc(100vh-6rem)] overflow-y-auto lg:block"
-      >
-        <p className="text-foreground mb-2 text-sm font-semibold">목차</p>
-        <TocLinks toc={toc} active={active} />
-      </nav>
+    <nav
+      aria-label="목차"
+      className="sticky top-20 hidden max-h-[calc(100vh-6rem)] overflow-y-auto lg:block"
+    >
+      <p className="text-foreground mb-2 text-sm font-semibold">목차</p>
+      <TocLinks toc={toc} active={active} />
+    </nav>
+  );
+}
 
-      {/* 모바일: 접이식 */}
-      <details className="border-border bg-muted/40 group mb-8 rounded-lg border lg:hidden">
-        <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-semibold">
-          <ListIcon className="size-4" /> 목차
-        </summary>
-        <div className="px-4 pb-3">
-          <TocLinks toc={toc} active={active} />
-        </div>
-      </details>
-    </>
+// 좁은 화면에서는 제목 아래에 접어 둔다.
+export function MobileToc({ toc }: { toc: TocItem[] }) {
+  if (!toc.length) return null;
+
+  return (
+    <details className="border-border bg-muted/40 mt-6 rounded-lg border lg:hidden">
+      <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-semibold">
+        <ListIcon className="size-4" /> 목차
+      </summary>
+      <div className="px-4 pb-3">
+        <TocLinks toc={toc} />
+      </div>
+    </details>
   );
 }

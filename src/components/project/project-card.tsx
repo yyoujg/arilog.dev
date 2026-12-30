@@ -8,6 +8,9 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Badge } from "@/components/ui/badge";
 import { GithubIcon } from "@/components/common/brand-icons";
 
+// 전체 스택은 상세 화면에 있다. 카드에서는 앞의 세 개만 보여 준다.
+const STACK_LIMIT = 3;
+
 export function ProjectCard({
   project,
   priority = false,
@@ -20,15 +23,14 @@ export function ProjectCard({
     project.category === "company"
       ? PROJECT_QUESTIONS[project.slug]
       : undefined;
+  const hiddenStack = project.stack.length - STACK_LIMIT;
   return (
     <article className="border-border bg-card group flex flex-col overflow-hidden rounded-xl border">
       <Link href={`/projects/${project.slug}`} className="block">
         {question ? (
-          <div className="bg-muted/70 flex min-h-36 flex-col justify-between gap-4 border-b p-5">
-            <span className="text-muted-foreground text-xs font-medium">
-              {question[0]}
-            </span>
-            <p className="max-w-[19ch] text-lg leading-snug font-semibold tracking-tight break-keep">
+          <div className="bg-muted/70 flex flex-col gap-2 border-b p-5 md:min-h-32 md:justify-between">
+            <span className="text-muted-foreground text-xs">{question[0]}</span>
+            <p className="text-lg leading-snug font-semibold tracking-tight text-balance break-keep">
               {question[1]}
             </p>
           </div>
@@ -59,12 +61,17 @@ export function ProjectCard({
       </Link>
 
       <div className="mt-auto flex flex-col gap-4 px-5 pb-5">
-        <ul className="flex flex-wrap gap-1.5">
-          {project.stack.map((s) => (
+        <ul className="flex flex-wrap items-center gap-1.5">
+          {project.stack.slice(0, STACK_LIMIT).map((s) => (
             <li key={s}>
               <Badge variant="outline">{s}</Badge>
             </li>
           ))}
+          {hiddenStack > 0 && (
+            <li className="text-muted-foreground px-1 py-0.5 text-xs">
+              외 {hiddenStack}개
+            </li>
+          )}
         </ul>
         {(project.github || project.demo) && (
           <div className="flex gap-2">
@@ -85,7 +92,7 @@ export function ProjectCard({
                 rel="noopener noreferrer"
                 className={buttonVariants({ variant: "outline", size: "sm" })}
               >
-                <ExternalLinkIcon className="size-4" /> Demo
+                <ExternalLinkIcon className="size-4" /> 데모 보기
               </a>
             )}
           </div>

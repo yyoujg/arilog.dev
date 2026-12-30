@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { ExternalLinkIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 
-import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import {
+  getAllProjects,
+  getProjectBySlug,
+  getProjectShowcase,
+} from "@/lib/projects";
 import { buildMetadata, techArticleLd } from "@/lib/seo";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Badge } from "@/components/ui/badge";
@@ -36,8 +41,15 @@ export default async function ProjectPage(
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const { featured, remaining } = getProjectShowcase();
+  const projects = [...featured, ...remaining];
+  const next =
+    projects[
+      (projects.findIndex((p) => p.slug === slug) + 1) % projects.length
+    ];
+
   return (
-    <Container className="py-12">
+    <Container className="py-8 md:py-12">
       <JsonLd data={techArticleLd(project)} />
       <article className="mx-auto max-w-3xl">
         <header className="border-border mb-8 border-b pb-8">
@@ -80,7 +92,7 @@ export default async function ProjectPage(
                   rel="noopener noreferrer"
                   className={buttonVariants({ variant: "outline", size: "sm" })}
                 >
-                  <ExternalLinkIcon className="size-4" /> Demo
+                  <ExternalLinkIcon className="size-4" /> 데모 보기
                 </a>
               )}
             </div>
@@ -90,6 +102,32 @@ export default async function ProjectPage(
         <div className="prose">
           <MdxRenderer source={project.content} />
         </div>
+
+        <nav
+          aria-label="다른 프로젝트"
+          className="border-border mt-12 border-t pt-8"
+        >
+          <Link
+            href={`/projects/${next.slug}`}
+            className="border-border hover:bg-muted flex items-center justify-between gap-4 rounded-lg border p-4 transition-colors"
+          >
+            <span>
+              <span className="text-muted-foreground text-sm">
+                다음 프로젝트
+              </span>
+              <span className="mt-1 block font-semibold break-keep">
+                {next.title}
+              </span>
+            </span>
+            <ArrowRightIcon className="size-4 shrink-0" />
+          </Link>
+          <Link
+            href="/projects"
+            className="text-muted-foreground hover:text-foreground mt-3 inline-block py-2 text-sm underline underline-offset-4"
+          >
+            전체 프로젝트 보기
+          </Link>
+        </nav>
       </article>
     </Container>
   );

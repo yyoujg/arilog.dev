@@ -52,7 +52,7 @@ const TOOLS = [
 
 export default function UsesPage() {
   return (
-    <Container className="py-16">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">사용 도구</h1>
       <p className="text-muted-foreground mt-3">
         어떤 문제에 어떤 도구를 썼는지 사례별로 모았습니다.
