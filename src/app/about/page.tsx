@@ -38,9 +38,9 @@ const STRENGTHS = [
     href: "/projects/ops-admin-standalone",
   },
   {
-    label: "AI가 만든 코드도 직접 확인하는 습관",
+    label: "AI가 만든 화면을 브라우저에서 확인하는 검수",
     value:
-      "빌드가 통과해도 화면을 열어 콘솔 오류를 확인합니다. AI에게는 확인하지 못한 항목을 따로 적게 합니다.",
+      "빌드가 통과해도 화면을 직접 열어 모양과 콘솔 오류를 봅니다. AI에게는 확인하지 못한 항목을 따로 적게 합니다.",
     href: "/blog/posts/ai-cannot-see-the-render",
   },
 ];

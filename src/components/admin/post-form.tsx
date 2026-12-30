@@ -239,6 +239,7 @@ export function PostForm({
       title,
       description,
       date,
+      workedAt: initial?.workedAt,
       category,
       tags,
       thumbnail: thumbnail || undefined,

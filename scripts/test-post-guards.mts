@@ -110,4 +110,28 @@ console.log("요구사항 C: category/draft/description 누락이 글을 삼키�
   });
 }
 
+console.log("요구사항 D: workedAt은 선택이고 YYYY-MM만 받는다");
+{
+  const base = {
+    title: "t",
+    description: "d",
+    date: "2026-08-25",
+    category: "c",
+    tags: ["x"],
+  };
+  test("없어도 통과하고 있으면 그대로 남는다", () => {
+    assert.equal(frontmatterSchema.parse(base).workedAt, undefined);
+    assert.equal(
+      frontmatterSchema.parse({ ...base, workedAt: "2023-11" }).workedAt,
+      "2023-11",
+    );
+  });
+  test("형식이 다르면 거절한다", () => {
+    assert.equal(
+      frontmatterSchema.safeParse({ ...base, workedAt: "2023-13" }).success,
+      false,
+    );
+  });
+}
+
 console.log(`\n${passed}개 테스트 통과`);

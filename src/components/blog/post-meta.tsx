@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 
 interface PostMetaProps {
   date: string; // YYYY-MM-DD
+  workedAt?: string; // YYYY-MM
   readingTime?: number;
   category?: string;
   className?: string;
@@ -11,6 +12,7 @@ interface PostMetaProps {
 
 export function PostMeta({
   date,
+  workedAt,
   readingTime,
   category,
   className,
@@ -22,7 +24,18 @@ export function PostMeta({
         className,
       )}
     >
-      <time dateTime={date}>{date.replace(/-/g, ".")}</time>
+      <span>
+        {workedAt && "작성 "}
+        <time dateTime={date}>{date.replace(/-/g, ".")}</time>
+      </span>
+      {workedAt && (
+        <>
+          <span aria-hidden>·</span>
+          <span>
+            작업 <time dateTime={workedAt}>{workedAt.replace("-", ".")}</time>
+          </span>
+        </>
+      )}
       {readingTime !== undefined && (
         <>
           <span aria-hidden>·</span>

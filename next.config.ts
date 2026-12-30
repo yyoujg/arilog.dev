@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
         destination: "/projects/moneytermi",
         permanent: true,
       },
+      // 글 주소에서 암호화 방식을 빼기 전 URL.
+      {
+        source: "/blog/posts/sealed-token-aes-gcm",
+        destination: "/blog/posts/encrypted-booking-token",
+        permanent: true,
+      },
     ];
   },
 };
