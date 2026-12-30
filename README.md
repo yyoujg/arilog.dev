@@ -30,7 +30,7 @@ TODO: 확인 필요 — 그 외 제작 동기(예: 특정 사이드 프로젝트
   import/export를 경고 없이 조용히 제거한다. 이 실수를 빌드 시점에 잡기 위해
   자체 린터([`src/lib/lint-mdx.ts`](src/lib/lint-mdx.ts))를 만들어 금지 문법이
   섞이면 빌드를 실패시킨다.
-- **검색은 인덱스 엔진 대신 substring 필터** — 글이 소수(10편 미만) 규모일 때는
+- **검색은 인덱스 엔진 대신 substring 필터** — 글이 많지 않을 때는
   `text.includes()` 기반 부분일치가 한글 검색을 충분히 처리하고 런타임 의존성도
   없다고 판단해 FlexSearch 등을 붙이지 않았다([`src/lib/search.ts`](src/lib/search.ts)).
   빌드타임에 `search-index.json`을 생성해([`scripts/build-search-index.mts`](scripts/build-search-index.mts))
@@ -74,7 +74,7 @@ TODO: 확인 필요 — 그 외 제작 동기(예: 특정 사이드 프로젝트
 - **댓글** — Giscus, 스크롤 근접 시에만 지연 마운트(IntersectionObserver).
   환경변수 미설정 시 댓글 영역 자체가 렌더되지 않는다.
 - **분석** — GA4(`@next/third-parties`), 검색어·외부 링크 클릭 이벤트 트래킹.
-- **연락처·방명록·사용 도구**: 기존 공개 메일로 연결하고, 도구별 사용 사례는 관련 글과 프로젝트에서 확인할 수 있다.
+- **연락처·의견 보내기·사용 도구**: 기존 공개 메일로 연결하고, 도구별 사용 사례는 관련 글과 프로젝트에서 확인할 수 있다.
 
 ## 스택
 

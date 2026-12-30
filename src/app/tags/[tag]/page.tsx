@@ -17,7 +17,7 @@ export async function generateMetadata(
   const name = decodeURIComponent(tag);
   return buildMetadata({
     title: `#${name}`,
-    description: `#${name} 태그의 글 모음.`,
+    description: `#${name} 태그가 붙은 글을 모았습니다.`,
     path: `/tags/${encodeURIComponent(name)}`,
   });
 }

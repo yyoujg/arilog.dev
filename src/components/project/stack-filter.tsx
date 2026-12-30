@@ -7,6 +7,7 @@ import { ChevronDownIcon, SlidersHorizontalIcon } from "lucide-react";
 import type { CountItem } from "@/types/post";
 import { cn } from "@/lib/utils";
 
+// 한 프로젝트에만 쓴 기술은 필터에서 뺀다(페이지 자체는 유지).
 // 쿼리스트링이 아니라 /projects/stack/[stack] 정적 라우트로 이동하는 링크형 필터.
 export function StackFilter({
   stacks,
@@ -45,14 +46,16 @@ export function StackFilter({
         )}
       >
         <FilterLink href="/projects" label="전체" active={!active} />
-        {stacks.map((s) => (
-          <FilterLink
-            key={s.name}
-            href={`/projects/stack/${encodeURIComponent(s.name)}`}
-            label={`${s.name} (${s.count})`}
-            active={active === s.name}
-          />
-        ))}
+        {stacks
+          .filter((s) => s.count > 1 || s.name === active)
+          .map((s) => (
+            <FilterLink
+              key={s.name}
+              href={`/projects/stack/${encodeURIComponent(s.name)}`}
+              label={`${s.name} (${s.count})`}
+              active={active === s.name}
+            />
+          ))}
       </nav>
     </>
   );
