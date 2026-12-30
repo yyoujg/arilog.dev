@@ -42,8 +42,16 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#content"
+            className="bg-background sr-only z-50 rounded-md border text-sm font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-2"
+          >
+            본문으로 건너뛰기
+          </a>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
           <ExternalLinkTracker />
         </ThemeProvider>

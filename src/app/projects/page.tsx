@@ -21,7 +21,7 @@ export default function ProjectsPage() {
   const personalProjects = remaining.filter((p) => p.category === "personal");
 
   return (
-    <Container className="py-7 md:py-12">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">프로젝트</h1>
       <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed break-keep">
         예약·결제와 호텔 운영 화면에서 해결한 문제, 직접 만든 서비스의 검증

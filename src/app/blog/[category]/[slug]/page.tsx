@@ -8,7 +8,7 @@ import { buildMetadata, blogPostingLd } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 import { PostMeta } from "@/components/blog/post-meta";
 import { PostNav } from "@/components/blog/post-nav";
-import { Toc } from "@/components/blog/toc";
+import { MobileToc, Toc } from "@/components/blog/toc";
 import { MdxRenderer } from "@/components/blog/mdx-renderer";
 import { Comments } from "@/components/blog/comments";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -46,7 +46,7 @@ export default async function PostPage(
   const { prev, next } = getAdjacentPosts(post.slug);
 
   return (
-    <Container className="py-12">
+    <Container className="py-8 md:py-12">
       <JsonLd data={blogPostingLd(post)} />
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10">
         <aside className="lg:order-2">
@@ -77,13 +77,14 @@ export default async function PostPage(
                 <li key={tag}>
                   <Link
                     href={`/tags/${encodeURIComponent(tag)}`}
-                    className="bg-muted text-muted-foreground hover:text-foreground rounded-md px-2 py-0.5 text-xs transition-colors"
+                    className="bg-muted text-muted-foreground hover:text-foreground inline-block rounded-md px-2 py-1 text-xs transition-colors"
                   >
                     #{tag}
                   </Link>
                 </li>
               ))}
             </ul>
+            <MobileToc toc={toc} />
           </header>
 
           <div className="prose">

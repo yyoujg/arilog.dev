@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function GuestbookPage() {
   return (
-    <Container className="py-16">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">의견 보내기</h1>
       <p className="mt-5 max-w-xl leading-relaxed break-keep">
         글에서 틀린 내용을 찾았거나 같은 문제를 다르게 해결했다면 알려 주세요.

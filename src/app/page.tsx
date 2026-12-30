@@ -26,7 +26,7 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
       <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
       <Link
         href={href}
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground -my-2 inline-flex items-center gap-1 py-2 text-sm"
       >
         <span className="sr-only">{title} </span>더 보기{" "}
         <ArrowRightIcon className="size-4" />
@@ -48,7 +48,7 @@ export default function HomePage() {
       <Hero />
 
       {featured.length > 0 && (
-        <section className="py-12">
+        <section className="py-10 sm:py-12">
           <SectionHeader title="대표 프로젝트" href="/projects" />
 
           <FeaturedProjects projects={featured} />

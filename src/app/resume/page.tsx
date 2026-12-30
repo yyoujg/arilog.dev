@@ -41,7 +41,9 @@ function ProjectList({
             <span className="text-muted-foreground text-sm">{p.period}</span>
           </div>
           <p className="text-muted-foreground text-sm">{p.role}</p>
-          <p className="mt-1 text-sm">{p.summary}</p>
+          <p className="mt-1 text-sm leading-relaxed print:leading-5">
+            {p.summary}
+          </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {p.stack.map((s) => (
               <li key={s}>
@@ -73,7 +75,7 @@ export default function ResumePage() {
   }, []);
 
   return (
-    <Container className="resume-root py-12">
+    <Container className="resume-root max-w-4xl py-8 md:py-12">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{RESUME.name}</h1>
@@ -138,12 +140,14 @@ export default function ResumePage() {
                   {group.items.map((exp, i) => (
                     <div key={i} className="break-inside-avoid">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                        <p className="text-sm font-semibold">{exp.role}</p>
+                        <p className="font-semibold print:text-sm">
+                          {exp.role}
+                        </p>
                         <span className="text-muted-foreground text-sm">
                           {exp.period}
                         </span>
                       </div>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed print:space-y-1 print:leading-5">
                         {exp.description.map((d, j) => (
                           <li key={j} className="break-words break-keep">
                             {d}

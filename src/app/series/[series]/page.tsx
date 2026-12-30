@@ -30,7 +30,7 @@ export default async function SeriesPage(props: PageProps<"/series/[series]">) {
   if (!info) notFound();
 
   return (
-    <Container className="py-12">
+    <Container className="py-8 md:py-12">
       <p className="text-muted-foreground text-sm">시리즈</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">{name}</h1>
       <p className="text-muted-foreground mt-2">{info.posts.length}개의 글</p>

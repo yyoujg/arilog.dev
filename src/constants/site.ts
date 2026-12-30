@@ -34,7 +34,7 @@ export const PROJECT_QUESTIONS: Readonly<
   ],
   "ops-backoffice-concurrency": [
     "동시 수정",
-    "혼자 수정했는데 왜 두 번째 저장이 안 될까?",
+    "혼자 수정했는데 왜 두\u00a0번째 저장이 안 될까?",
   ],
   "design-system": [
     "공통 컴포넌트",

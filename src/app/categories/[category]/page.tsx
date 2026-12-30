@@ -32,7 +32,7 @@ export default async function CategoryPage(
   if (!posts.length) notFound();
 
   return (
-    <Container className="py-12">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">{name}</h1>
       <p className="text-muted-foreground mt-2">{posts.length}개의 글</p>
       <div className="mt-6">

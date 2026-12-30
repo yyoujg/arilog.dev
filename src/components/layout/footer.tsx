@@ -58,13 +58,13 @@ export function Footer() {
           aria-label="추가 정보"
           className="text-muted-foreground flex flex-wrap justify-center gap-4 text-sm"
         >
-          <Link className="hover:text-foreground" href="/uses">
+          <Link className="hover:text-foreground py-2" href="/uses">
             사용 도구
           </Link>
-          <Link className="hover:text-foreground" href="/guestbook">
+          <Link className="hover:text-foreground py-2" href="/guestbook">
             의견 보내기
           </Link>
-          <Link className="hover:text-foreground" href="/contact">
+          <Link className="hover:text-foreground py-2" href="/contact">
             연락처
           </Link>
         </nav>

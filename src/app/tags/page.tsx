@@ -15,7 +15,7 @@ export default function TagsPage() {
   const tags = getAllTags();
 
   return (
-    <Container className="py-12">
+    <Container className="py-8 md:py-12">
       <h1 className="text-3xl font-bold tracking-tight">태그별 글</h1>
       <p className="text-muted-foreground mt-3">
         사용한 기술이나 겪은 문제로 글을 찾을 수 있습니다. 숫자는 글의
@@ -29,7 +29,7 @@ export default function TagsPage() {
               className="bg-muted text-muted-foreground hover:text-foreground rounded-md px-3 py-1.5 text-sm transition-colors"
             >
               #{t.name}
-              <span className="ml-1.5 text-xs opacity-70">{t.count}</span>
+              <span className="ml-1.5 text-xs">{t.count}</span>
             </Link>
           </li>
         ))}

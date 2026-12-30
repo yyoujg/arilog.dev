@@ -17,7 +17,10 @@ const LANGS = [
   "yaml",
 ] as const;
 
-const THEMES = { light: "github-light", dark: "github-dark" } as const;
+const THEMES = {
+  light: "github-light-default",
+  dark: "github-dark-default",
+} as const;
 
 let highlighterPromise: Promise<Highlighter> | null = null;
 
@@ -69,6 +72,8 @@ export async function highlightCode(
   return highlighter.codeToHtml(code, {
     lang: normalizeLang(lang),
     themes: THEMES,
+    // 밝은 테마의 주석 색은 코드 배경에서 4.2:1이라 한 단계 진하게 바꾼다
+    colorReplacements: { "github-light-default": { "#6e7781": "#57606a" } },
     defaultColor: false, // --shiki-light / --shiki-dark CSS 변수 출력
     transformers: [
       {
