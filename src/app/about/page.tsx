@@ -61,10 +61,10 @@ const METRICS = [
     href: "/projects/moneytermi",
   },
   {
-    label: "FQA · 예약 데모",
-    value: "시나리오 통과 1개 → 6개",
+    label: "FQA · BlogKit 적용",
+    value: "시나리오 통과 2개 → 5개",
     detail:
-      "데모에 넣은 결함 8개를 고친 뒤 같은 시나리오를 다시 실행했습니다. 재제출과 새로고침 후 결제 요청 횟수도 확인했습니다.",
+      "직접 운영하는 썸네일 도구에서 쓴 문구가 사라지는 문제 등 결함 3건을 고친 뒤 같은 시나리오 5개를 다시 실행했습니다.",
     href: "/projects/fqa",
   },
 ];
