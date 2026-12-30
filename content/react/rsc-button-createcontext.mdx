@@ -1,6 +1,6 @@
 ---
 title: "서버 컴포넌트에서 shadcn Button을 쓰면 createContext is not a function이 나는 이유"
-description: Radix Slot이 use client 없이 top-level에서 createContext를 호출해 서버 컴포넌트 빌드가 깨진 문제를, variants를 별도 파일로 분리해 해결한 과정.
+description: Button이 쓰는 Radix Slot은 파일을 불러올 때 createContext를 실행한다. 버튼 스타일만 별도 파일로 나눠 서버 컴포넌트에서 쓸 수 있게 한 과정.
 date: 2026-07-23
 category: React
 tags:
@@ -12,9 +12,6 @@ tags:
 draft: false
 ---
 
-Button 하나 썼을 뿐인데 빌드가 깨졌고, 원인은 내 코드가 아니라 라이브러리가
-컨텍스트를 만드는 방식이었다.
-
 ## 문제: 서버 컴포넌트에서 Button을 쓰면 빌드가 깨진다
 
 서버 컴포넌트에서 shadcn `Button`을 import해 링크 버튼을 하나 놓았다. 빌드가
@@ -24,20 +21,19 @@ Button 하나 썼을 뿐인데 빌드가 깨졌고, 원인은 내 코드가 아�
 TypeError: createContext is not a function
 ```
 
-내 코드 어디에도 `createContext`는 없었다. 스택을 따라가면 진원지는
+내 코드 어디에도 `createContext`는 없었다. 오류가 시작된 곳은
 `@radix-ui/react-slot`, 즉 `Button`이 `asChild`를 위해 쓰는 의존성이었다.
 
-흔한 우회는 `button.tsx` 맨 위에 `"use client"`를 붙이는 것이다. 그러면
-빌드는 통과한다. 그런데 이건 문제를 고치는 게 아니라 옮기는 것이다.
+`button.tsx` 맨 위에 `"use client"`를 붙이면 빌드는 통과한다. 대신 비용이 생긴다.
 
 `"use client"`를 붙이는 순간 `Button`은 통째로 클라이언트 경계가 된다. 이후
 `onClick` 하나 없는 순수 링크 버튼을 렌더해도, 그 버튼마다 클라이언트 번들과
-하이드레이션이 딸려붙는다. 서버에서 정적 HTML로 끝났어야 할 마크업에 불필요한
-JS가 실린다. 빌드는 초록불이 되지만 대가를 치른 초록불이다.
+하이드레이션이 필요해진다. 서버에서 HTML만 보내면 되는 링크에 불필요한
+JS가 실린다.
 
 ## 원인: Slot이 top-level에서 createContext를 호출한다
 
-추측 대신 패키지 소스를 직접 열었다. `@radix-ui/react-slot/dist/index.mjs`
+패키지 소스를 확인했다. `@radix-ui/react-slot/dist/index.mjs`
 64번째 줄이다.
 
 ```js title="node_modules/@radix-ui/react-slot/dist/index.mjs"
@@ -58,10 +54,10 @@ RSC 그래프에서 `react`는 `react-server` 조건의 빌드로 해석되고, 
 a function`으로 던진다. 컴포넌트를 렌더하기도 전에, import를 해석하는 단계에서
 깨지는 것이다.
 
-여기서 중요한 사실 하나. `button.tsx`에 `"use client"`를 붙이든 안 붙이든,
+`button.tsx`에 `"use client"`를 붙이든 안 붙이든,
 **Slot을 import하는 모듈이 서버 그래프에 들어가는 한** 이 평가는 일어난다.
 `"use client"`가 빌드를 통과시키는 건 문제를 없애서가 아니라, `Button`을 서버
-그래프에서 빼내 클라이언트 그래프로 밀어넣기 때문이다. 근본 원인은 그대로다.
+그래프에서 빼내 클라이언트 그래프로 옮기기 때문이다.
 
 <Callout type="info">
   대조군으로 `lucide-react`를 열어봤다. 이쪽은 `Icon.mjs`와 `context.mjs` 상단에
@@ -70,20 +66,15 @@ a function`으로 던진다. 컴포넌트를 렌더하기도 전에, import를 �
   그대로 렌더해도 깨지지 않는다. 차이는 소스 한 줄, `"use client"`의 유무다.
 </Callout>
 
-## 함정: 트리셰이킹에 기대면 안 된다
+## 스타일 함수만 가져와도 안전하지 않다
 
-여기서 자연스러운 반문이 나온다. "그럼 `Button`은 놔두고 `buttonVariants`만
-가져오면 되지 않나? variants는 스타일 함수일 뿐 Slot이랑 상관없잖아."
-
-처음엔 나도 그렇게 생각했다. 그런데 기댈 근거가 약하다. shadcn 기본 구성처럼
+처음에는 `Button` 대신 스타일 함수인 `buttonVariants`만 가져오면 된다고 생각했다. shadcn 기본 구성처럼
 `buttonVariants`를 `button.tsx`에서 export하면, 서버 컴포넌트가 variants만
 가져와도 `button.tsx`와 그 import가 서버 그래프에 들어간다. 실제로 깨지는지는
 번들러가 안 쓰는 import를 얼마나 걷어내느냐에 달렸고, 이 조합은 따로 재현해보지
 않았다.
 
-이유를 이해하려면 JS 모듈 시스템의 기본 동작 하나를 짚어야 한다.
-
-> **한 모듈에서 무언가를 하나라도 import하면, 그 모듈 전체가 평가된다.**
+모듈에서 하나만 import해도 **그 모듈 전체가 실행된다.**
 
 `import`는 "이 심볼 하나만 떼어온다"가 아니다. 대상 모듈을 통째로 실행해서
 `export` 객체를 만든 뒤, 거기서 원하는 심볼을 가리키는 것이다. 그러니 `button.tsx`에서
@@ -99,16 +90,12 @@ top-level 부작용을 건너뛰는 건 그 모듈이 부작용이 없다고 선
 있어서, 번들러가 안 쓰는 Slot import를 걷어내 통과할 수도 있다. 다만 그건 번들러
 구현과 설정에 달린 결과라, 서버 경계의 안전을 맡길 근거로는 약하다.
 
-정리하면 이렇다. 오염은 **내가 무엇을 import하느냐**(export 단위)가 아니라
-**그 모듈이 무엇을 딸고 오느냐**(import 단위)로 결정된다. `buttonVariants`는
-결백해도, 그게 사는 집인 `button.tsx`가 Slot을 데리고 있으면 같이 오염될 수 있다.
+즉 `buttonVariants`에 문제가 없어도, 같은 파일인 `button.tsx`가 Slot을 불러오면
+서버 컴포넌트에서 오류가 날 수 있다.
 
 ## 해결: variants를 Slot 없는 파일로 분리
 
-문제를 이렇게 다시 쓰면 답이 보인다. 서버 컴포넌트가 필요한 건 `buttonVariants`
-뿐인데, 그게 Slot을 데려오는 파일에 묶여 있다. 그러면 **묶음을 끊으면 된다.**
-
-`buttonVariants`를 Slot을 import하지 않는 독립 파일로 옮겼다.
+서버 컴포넌트에 필요한 것은 `buttonVariants`뿐이다. `buttonVariants`를 Slot을 import하지 않는 독립 파일로 옮겼다.
 
 ```ts title="src/components/ui/button-variants.ts"
 import { cva } from "class-variance-authority";
@@ -192,10 +179,9 @@ export default function Cta() {
 ```
 
 <Callout type="warn">
-  `buttonVariants`를 `button.tsx`에서 다시 export하고 싶은 유혹이 생긴다. 그러면
-  원점이다. 서버 컴포넌트가 그 재-export를 가져오는 순간 `button.tsx`와 Slot의
-  `import`가 다시 서버 그래프에 들어온다. 진입점이 별도 파일이라는 사실 자체가
-  해결책이므로, variants의 정식 출처는 `button-variants.ts` 하나로 유지한다.
+  `buttonVariants`를 `button.tsx`에서 다시 export하면 안 된다. 서버 컴포넌트가
+  그 재-export를 가져오는 순간 `button.tsx`와 Slot의 `import`가 다시 서버
+  그래프에 들어온다. 항상 `button-variants.ts`에서 가져온다.
 </Callout>
 
 ## 결과
@@ -206,9 +192,7 @@ export default function Cta() {
 컴포넌트에서만 쓰이고, `"use client"` 우회로 불필요한 클라이언트 경계를 만들지도
 않았다.
 
-## 트레이드오프
-
-이 분리가 공짜는 아니다.
+## 파일을 나누면서 생긴 단점
 
 - 한 컴포넌트가 파일 두 개로 나뉜다. shadcn이 기본으로 주는 단일 `button.tsx`
   관례에서 벗어나므로, "왜 variants만 따로 있지?"를 설명하는 주석이 필요하다
@@ -220,22 +204,11 @@ export default function Cta() {
 `Button`을 아예 버리고 `buttonVariants`만 쓰면 파일을 안 나눠도 되지 않느냐는
 선택지도 있다. 실제로 `asChild`도 `onClick`도 필요 없는 프로젝트라면 그게 더
 단순하다. 나는 클라이언트 쪽에서 `Button`을 Radix `DialogTrigger`나 `SheetTrigger`
-같은 `asChild` 트리거의 자식으로 쓰는 곳이 몇 군데 있어 `Button` 자체는 남겼고, 그래서 분리가 필요했을 뿐이다. 어느 쪽이 항상 옳다는
-얘기는 아니다.
+같은 `asChild` 트리거의 자식으로 쓰는 곳이 몇 군데 있어 `Button` 자체는 남겼고, 그래서 분리가 필요했을 뿐이다.
 
-## 배운 점: 모듈 그래프는 import 단위로 오염된다
+## 서버 컴포넌트에서 쓰기 전에 확인할 것
 
-이 버그에서 건진 핵심은 하나다. **모듈 그래프의 오염은 내가 무엇을 꺼내
-쓰느냐가 아니라, 그 모듈이 무엇을 데려오느냐로 결정된다.** `buttonVariants`
-하나만 가져와도 Slot이 딸려올 수 있는 건, import가 심볼이 아니라 모듈 전체를 평가하기
-때문이다. RSC 경계를 그을 때는 "이 컴포넌트를 서버에서 쓰나?"가 아니라 "이
-모듈의 import 그래프에 클라이언트 전용 top-level 평가가 섞여 있나?"를 물어야
-한다. 위험은 export 목록이 아니라 import 목록에 있다.
-
-부차적으로 하나 더. **라이브러리의 RSC 호환성은 추측할 게 아니라 소스에서
-확인할 수 있다.** 파일 상단의 `"use client"` 유무와, top-level에 `createContext`
-같은 클라이언트 전용 호출이 있는지를 보면 된다. Slot은 지시자가 없어서 깨졌고
-lucide는 있어서 안전했다. 둘 다 `node_modules`를 열어 두 줄 확인하는 것으로
-끝났다. "아마 RSC 되겠지"로 넘겼다면 이 버그의 원인을 한참 헤맸을 것이다.
+- **그 파일이 무엇을 불러오는가**: 함수 하나만 가져와도 파일 전체와 그 파일의 import가 함께 실행된다.
+- **`"use client"`가 있는가**: 파일 맨 위에 없으면서 `createContext`를 바로 호출한다면 서버 컴포넌트에서 쓸 수 없다. Slot에는 없었고 lucide에는 있었다.
 
 서버와 클라이언트의 경계를 정할 때 살펴본 다른 사례는 [이 사이트의 구현 기록](/projects/arilog-dev)에 정리했다.
