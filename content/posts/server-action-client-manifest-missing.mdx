@@ -1,5 +1,5 @@
 ---
-title: "Could not find the module in the React Client Manifest — 서버 액션이 반환한 클라이언트 컴포넌트가 프로덕션에서만 터질 때"
+title: 서버 액션이 반환한 클라이언트 컴포넌트가 프로덕션에서만 실패한 이유
 description: admin 미리보기가 dev에선 멀쩡한데 프로덕션 빌드에서만 죽었다. 서버 액션이 반환하는 클라이언트 컴포넌트가 라우트 매니페스트에서 통째로 빠지던 문제를, 격리 재현과 빌드 산출물 검증으로 잡은 과정.
 date: 2026-07-30
 category: Next.js
@@ -42,9 +42,9 @@ Next.js는 라우트별 Client Reference Manifest를 그 라우트의 실제 렌
 
 원인을 "그럴듯하게" 설명했다고 바로 실코드를 건드리지 않았다. 이건 프로덕션에서만 나는 버그라, 고쳤다고 착각하기 딱 좋다.
 
-1. **격리 재현** — 인증이 필요 없는 임시 라우트를 만들어, 같은 패턴(별도 모듈의 서버 액션이 페이지가 안 쓰는 클라이언트 컴포넌트를 반환)을 재현했다. `next build && next start`로 동일한 에러·동일한 digest 메시지를 로컬에서 재현했다.
-2. **픽스를 repro에서 먼저 검증** — 그 임시 라우트의 page에 문제 컴포넌트를 숨겨 렌더하도록 넣고 재빌드하니, 같은 클릭이 정상 동작했다.
-3. **빌드 산출물 직접 확인** — 임시 라우트를 지우고 실제 코드에 적용한 뒤, `.next/server/app/.../page_client-reference-manifest.js`를 열어 해당 클라이언트 참조 엔트리가 실제로 생겼는지를 눈으로 확인했다. "에러가 사라졌다"가 아니라 "매니페스트에 엔트리가 생겼다"를 증거로 삼았다.
+1. **격리 재현**: 인증이 필요 없는 임시 라우트를 만들어, 같은 패턴(별도 모듈의 서버 액션이 페이지가 안 쓰는 클라이언트 컴포넌트를 반환)을 재현했다. `next build && next start`로 동일한 에러·동일한 digest 메시지를 로컬에서 재현했다.
+2. **재현 화면에서 먼저 고치기**: 그 임시 라우트의 page에 문제 컴포넌트를 숨겨 렌더하도록 넣고 재빌드하니, 같은 클릭이 정상 동작했다.
+3. **빌드 결과 확인**: 임시 라우트를 지우고 실제 코드에 적용한 뒤, `.next/server/app/.../page_client-reference-manifest.js`를 열어 해당 클라이언트 참조 엔트리가 실제로 생겼는지를 눈으로 확인했다. "에러가 사라졌다"가 아니라 "매니페스트에 엔트리가 생겼다"를 증거로 삼았다.
 
 ## 해결: 라우트 그래프에 강제로 포함시키기
 
@@ -64,7 +64,7 @@ export default async function AdminProtectedLayout({ children }) {
           포함한다. 이 admin 라우트 그룹의 어떤 page.tsx도 MdxRenderer를
           직접 참조하지 않으면, 그 Server Action 응답을 만드는 React Client
           Manifest에 CopyButton 엔트리가 통째로 빠진다. 이 렌더는 그
-          엔트리를 라우트 모듈 그래프에 강제로 포함시키기 위한 것 —
+          엔트리를 라우트 모듈 그래프에 강제로 포함시키기 위한 것.
           실제로 보여줄 내용은 없다.
           지우면 안 되는 이유: 지우면 프로덕션 빌드에서만
           "Could not find the module ... in the React Client Manifest"

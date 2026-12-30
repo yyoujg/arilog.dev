@@ -28,18 +28,18 @@ Next.js 16 App Router 기반의 서버 컴포넌트 우선 구조다. 데이터 
 MDX 파싱, 인덱싱)은 `src/lib`에 격리하고, 상호작용이 필요한 최하단 컴포넌트에만
 `"use client"` 경계를 둔다.
 
-- 콘텐츠: `content/**/*.mdx` — `gray-matter`로 frontmatter 분리, zod로 검증
+- 콘텐츠: `content/**/*.mdx`. `gray-matter`로 frontmatter 분리, zod로 검증
 - 렌더링: `next-mdx-remote/rsc` + `remark-gfm` + `rehype-slug`
 - 하이라이트: Shiki 듀얼 테마(light/dark)를 CSS 변수로 연결
 
 ## 기술 스택과 선택 이유
 
-| 선택                | 이유                                             |
-| ------------------- | ------------------------------------------------ |
-| App Router          | 서버 컴포넌트로 클라이언트 번들을 최소화         |
-| next-mdx-remote/rsc | Turbopack 기본 환경에서 webpack 로더 의존을 피함 |
-| TailwindCSS v4      | 토큰 기반 디자인 시스템을 `@theme`로 관리        |
-| Shiki               | 빌드 타임 하이라이트로 런타임 JS 비용 0          |
+| 선택                | 이유                                                 |
+| ------------------- | ---------------------------------------------------- |
+| App Router          | 상호작용이 없는 화면의 코드를 브라우저로 보내지 않음 |
+| next-mdx-remote/rsc | Turbopack 기본 환경에서 webpack 로더 의존을 피함     |
+| TailwindCSS v4      | 토큰 기반 디자인 시스템을 `@theme`로 관리            |
+| Shiki               | 빌드 타임 하이라이트로 런타임 JS 비용 0              |
 
 ## 폴더 구조
 
@@ -85,10 +85,9 @@ content/
 
 - [서버 컴포넌트에서 버튼을 가져올 때 빌드가 멈춘 이유](/blog/react/rsc-button-createcontext)
 - [MDX 컴포넌트의 속성이 사라지는 이유](/blog/nextjs/mdx-blockjs-props-stripped)
-
-- [미들웨어만 믿으면 안 된다 - DB 없는 블로그에 3겹 인증 admin 붙이기](/blog/posts/admin-cms-three-layer-auth)
-- [서버 액션이 반환한 클라이언트 컴포넌트가 프로덕션에서만 터질 때](/blog/posts/server-action-client-manifest-missing)
-- [figure cannot be a descendant of p - MDX 이미지 hydration 에러를 rehype로 해결](/blog/mdx/figure-cannot-be-descendant-of-p)
+- [DB 없는 블로그의 관리자 화면에서 인증을 세 번 확인하는 이유](/blog/posts/admin-cms-three-layer-auth)
+- [서버 액션이 반환한 클라이언트 컴포넌트가 프로덕션에서만 실패한 이유](/blog/posts/server-action-client-manifest-missing)
+- [MDX 이미지에서 figure 태그 중첩 오류가 난 이유](/blog/mdx/figure-cannot-be-descendant-of-p)
 
 ## 빌드가 통과한 뒤 확인하는 것
 
