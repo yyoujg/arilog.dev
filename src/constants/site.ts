@@ -18,6 +18,13 @@ export const FEATURED_PROJECTS = {
   personal: ["moneytermi", "fqa"],
 } as const;
 
+// 홈에 보여 줄 글. 순서대로 표시한다.
+export const FEATURED_POSTS = [
+  "posts/payment-booking-consistency",
+  "posts/design-system-css-cascade-source",
+  "posts/cls-skeleton-box-mismatch",
+] as const;
+
 export const PROJECT_QUESTIONS: Readonly<
   Record<string, readonly [string, string]>
 > = {
