@@ -123,8 +123,8 @@ export default function ResumePage() {
         <section>
           <SectionTitle>경력</SectionTitle>
           <p className="text-muted-foreground mb-5 text-sm">
-            2023년 5월부터 한 회사에서 맡은 프로젝트입니다. 기간이 겹치는 업무는
-            함께 진행했습니다. 문제의 원인과 해결 과정은{" "}
+            2023년 5월부터 한 회사에서 맡은 프로젝트를 주요 업무부터 적었습니다.
+            기간이 겹치는 업무는 함께 진행했습니다. 문제의 원인과 해결 과정은{" "}
             <Link href="/projects" className="underline underline-offset-4">
               프로젝트
             </Link>

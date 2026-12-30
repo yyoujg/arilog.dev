@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { getAllPosts } from "@/lib/mdx";
 import { getProjectShowcase } from "@/lib/projects";
 import { RESUME } from "@/constants/resume";
-import { SITE } from "@/constants/site";
+import { FEATURED_POSTS, SITE } from "@/constants/site";
 import { buildMetadata, personLd } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 import { Hero } from "@/components/home/hero";
@@ -36,7 +36,10 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
 }
 
 export default function HomePage() {
-  const recentPosts = getAllPosts().slice(0, 3);
+  const posts = getAllPosts();
+  const featuredPosts = FEATURED_POSTS.flatMap(
+    (slug) => posts.find((post) => post.slug === slug) ?? [],
+  );
   const { featured } = getProjectShowcase();
 
   return (
@@ -52,11 +55,11 @@ export default function HomePage() {
         </section>
       )}
 
-      {recentPosts.length > 0 && (
+      {featuredPosts.length > 0 && (
         <section className="py-12">
-          <SectionHeader title="최근 글" href="/blog" />
+          <SectionHeader title="주요 글" href="/blog" />
           <div className="mt-2">
-            {recentPosts.map((post) => (
+            {featuredPosts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
           </div>
